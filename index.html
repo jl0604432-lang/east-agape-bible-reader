@@ -10,7 +10,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 
   <meta name="theme-color" content="#183b32">
 
@@ -130,10 +130,8 @@
       </div>
       <button id="slidesPickerClose" class="slides-picker-close" type="button">العودة للعرض</button>
     </div>
-    <div class="slides-picker-actions">
-      <button id="slidesSelectAll" type="button">اختيار الكل</button>
-      <button id="slidesClearAll" type="button">إلغاء الاختيار</button>
-      <span id="slidesSelectedCount" aria-live="polite"></span>
+    <div class="slides-picker-status">
+      <span id="slidesSelectedCount" aria-live="polite">اختر الآيات بالنقر على أرقامها</span>
     </div>
     <div id="slidesVerseList" class="slides-verse-grid"></div>
     <div class="slides-picker-footer">
@@ -154,7 +152,7 @@
 
 <script src="app.js"></script>
 <script src="pwa-install.js"></script>
-<script src="presentation.js?v=7"></script>
+<script src="presentation.js?v=8"></script>
 
 <script>
 if ("serviceWorker" in navigator) {

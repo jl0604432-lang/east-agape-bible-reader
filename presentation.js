@@ -16,8 +16,6 @@
     const picker = $("slidesPicker");
     const stage = $("slidesStage");
     const list = $("slidesVerseList");
-    const selectAllButton = $("slidesSelectAll");
-    const clearAllButton = $("slidesClearAll");
     const applyButton = $("slidesApply");
     const pickerCloseButton = $("slidesPickerClose");
     const cancelButton = $("slidesCancel");
@@ -25,7 +23,7 @@
 
     if (!overlay || !openButton || !closeButton || !prevButton || !nextButton ||
         !reference || !verseText || !counter || !picker || !stage || !list ||
-        !selectAllButton || !clearAllButton || !applyButton) return;
+        !applyButton) return;
 
     initialized = true;
     let chapterVerses = [];
@@ -110,16 +108,13 @@
         card.setAttribute("aria-pressed", selectedNumbers.has(Number(v.number)) ? "true" : "false");
         if (selectedNumbers.has(Number(v.number))) card.classList.add("is-selected");
 
-        const number = document.createElement("span");
-        number.className = "slides-thumb-number";
-        number.textContent = `آية ${v.number}`;
         const verseNumber = document.createElement("span");
         verseNumber.className = "slides-thumb-number-large";
         verseNumber.textContent = String(v.number);
         const mark = document.createElement("span");
         mark.className = "slides-thumb-mark";
         mark.textContent = selectedNumbers.has(Number(v.number)) ? "✓" : "+";
-        card.append(number, verseNumber, mark);
+        card.append(verseNumber, mark);
         card.addEventListener("click", () => {
           const n = Number(card.dataset.verse);
           if (selectedNumbers.has(n)) selectedNumbers.delete(n);
@@ -163,14 +158,6 @@
     counter.addEventListener("click", openPicker);
     pickerCloseButton?.addEventListener("click", showStage);
     cancelButton?.addEventListener("click", showStage);
-    selectAllButton.addEventListener("click", () => {
-      selectedNumbers = new Set();
-      buildThumbnails();
-    });
-    clearAllButton.addEventListener("click", () => {
-      selectedNumbers.clear();
-      buildThumbnails();
-    });
     applyButton.addEventListener("click", applySelection);
     prevButton.addEventListener("click", () => { if (index > 0) { index--; render(); } });
     nextButton.addEventListener("click", () => { if (index < verses.length - 1) { index++; render(); } });
