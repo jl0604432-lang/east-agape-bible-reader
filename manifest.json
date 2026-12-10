@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "East Agape Bible Reader",
+  "short_name": "Agape Bible",
+  "description": "قارئ الكتاب المقدس باللغة العربية — ترجمة فاندايك",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#183b32",
+  "icons": [
+    {
+      "src": "./icons/east-agape-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/east-agape-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
