@@ -1,19 +1,110 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#ffffff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Agape Bible">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183b32">
-<title>الكتاب المقدس | East Agape</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>الكتاب المقدس | East Agape</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="theme-color" content="#183b32">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Agape Bible">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-  <script>
+
+<body>
+
+<div class="reader">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark">✦</div>
+      <div>
+        <div class="brand-title">الكتاب المقدس</div>
+        <div class="brand-sub">ترجمة فاندايك · East Agape</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="fontDown" class="icon-btn" title="تصغير الخط">−</button>
+      <button id="fontUp" class="icon-btn" title="تكبير الخط">+</button>
+      <button id="savedToggle" class="outline-btn">★ الآيات المحفوظة</button>
+    </div>
+  </header>
+
+  <section class="intro">
+    <span class="eyebrow">كَلِمَةُ اللهِ حَيَّةٌ وَفَعَّالَةٌ</span>
+    <h1>اقرأ كلمة الله</h1>
+    <p>تصفّح الأسفار، وانتقل بين الإصحاحات، وابحث عن كلمة أو آية.</p>
+  </section>
+
+  <section class="controls">
+
+    <div class="field">
+      <label for="bookSelect">السفر</label>
+      <select id="bookSelect"></select>
+    </div>
+
+    <div class="field">
+      <label for="chapterSelect">الإصحاح</label>
+      <select id="chapterSelect" disabled></select>
+    </div>
+
+    <div class="search-wrap">
+      <label for="searchInput">بحث في الكتاب المقدس</label>
+      <div class="search-line">
+        <input id="searchInput" type="search" placeholder="اكتب كلمة أو عبارة...">
+        <button id="searchBtn">بحث</button>
+      </div>
+    </div>
+
+  </section>
+
+  <div id="status" class="status" aria-live="polite">
+    جارٍ تحميل قائمة الأسفار...
+  </div>
+
+  <main id="reading" class="reading">
+    <div class="welcome">
+      <div class="welcome-cross">✝</div>
+      <h2>مرحباً بك في قارئ الكتاب المقدس</h2>
+      <p>اختر السفر والإصحاح للبدء في القراءة.</p>
+    </div>
+  </main>
+
+  <nav class="chapter-nav">
+    <button id="prevBtn" class="outline-btn" disabled>
+      الإصحاح السابق ←
+    </button>
+
+    <span id="chapterLabel">—</span>
+
+    <button id="nextBtn" class="primary-btn" disabled>
+      → الإصحاح التالي
+    </button>
+  </nav>
+
+  <footer>
+    نص فاندايك العربي · مصدر النص: eBible.org / Bible-data ·
+    <a href="https://ebible.org/bible/details.php?id=arb-vd" target="_blank" rel="noopener">
+      معلومات الترجمة
+    </a>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
@@ -21,24 +112,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-<body>
-<div class="reader">
-  <header class="top">
-    <div class="brand"><div class="mark">✦</div><div><div class="brand-title">الكتاب المقدس</div><div class="brand-sub">ترجمة فاندايك · East Agape</div></div></div>
-    <div class="top-actions"><button id="fontDown" class="icon-btn" title="تصغير الخط">−</button><button id="fontUp" class="icon-btn" title="تكبير الخط">+</button><button id="savedToggle" class="outline-btn">★ الآيات المحفوظة</button></div>
-  </header>
-  <section class="intro"><span class="eyebrow">كَلِمَةُ اللهِ حَيَّةٌ وَفَعَّالَةٌ</span><h1>اقرأ كلمة الله</h1><p>تصفّح الأسفار، وانتقل بين الإصحاحات، وابحث عن كلمة أو آية.</p></section>
-  <section class="controls">
-    <div class="field"><label for="bookSelect">السفر</label><select id="bookSelect"></select></div>
-    <div class="field"><label for="chapterSelect">الإصحاح</label><select id="chapterSelect" disabled></select></div>
-    <div class="search-wrap"><label for="searchInput">بحث في الكتاب المقدس</label><div class="search-line"><input id="searchInput" type="search" placeholder="اكتب كلمة أو عبارة..."><button id="searchBtn">بحث</button></div></div>
-  </section>
-  <div id="status" class="status" aria-live="polite">جارٍ تحميل قائمة الأسفار...</div>
-  <main id="reading" class="reading">
-    <div class="welcome"><div class="welcome-cross">✝</div><h2>مرحباً بك في قارئ الكتاب المقدس</h2><p>اختر السفر والإصحاح للبدء في القراءة.</p></div>
-  </main>
-  <nav class="chapter-nav"><button id="prevBtn" class="outline-btn" disabled>الإصحاح السابق ←</button><span id="chapterLabel">—</span><button id="nextBtn" class="primary-btn" disabled>→ الإصحاح التالي</button></nav>
-  <footer>نص فاندايك العربي · مصدر النص: eBible.org / Bible-data · <a href="https://ebible.org/bible/details.php?id=arb-vd" target="_blank" rel="noopener">معلومات الترجمة</a></footer>
-</div>
-<script src="app.js"></script>
-</body></html>
+
+</body>
+</html>
