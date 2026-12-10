@@ -1,8 +1,8 @@
-
 {
+  "id": "./",
   "name": "East Agape Bible Reader",
   "short_name": "Agape Bible",
-  "description": "قارئ الكتاب المقدس باللغة العربية",
+  "description": "قارئ الكتاب المقدس باللغة العربية — ترجمة فاندايك",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -10,7 +10,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "theme_color": "#183b32",
   "icons": [
     {
       "src": "./icons/east-agape-icon-192.png",

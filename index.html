@@ -9,6 +9,7 @@
   <title>الكتاب المقدس | East Agape</title>
 
   <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 
   <meta name="theme-color" content="#183b32">
@@ -38,6 +39,7 @@
       <button id="fontDown" class="icon-btn" title="تصغير الخط">−</button>
       <button id="fontUp" class="icon-btn" title="تكبير الخط">+</button>
       <button id="savedToggle" class="outline-btn">★ الآيات المحفوظة</button>
+      <button id="installAppBtn" class="install-btn" type="button">⬇ تثبيت التطبيق</button>
     </div>
   </header>
 
@@ -102,7 +104,17 @@
 
 </div>
 
+<div id="installDialog" class="install-dialog" hidden>
+  <section class="install-card" role="dialog" aria-modal="true" aria-labelledby="installDialogTitle">
+    <button id="closeInstallDialog" class="install-close" type="button" aria-label="إغلاق">×</button>
+    <div class="install-symbol">✦</div>
+    <h2 id="installDialogTitle">تثبيت East Agape</h2>
+    <p id="installInstructions">يمكنك إضافة التطبيق إلى الشاشة الرئيسية من قائمة المتصفح.</p>
+  </section>
+</div>
+
 <script src="app.js"></script>
+<script src="pwa-install.js"></script>
 
 <script>
 if ("serviceWorker" in navigator) {

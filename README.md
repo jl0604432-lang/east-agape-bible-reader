@@ -1,44 +1,46 @@
-# قارئ الكتاب المقدس العربي — East Agape
+# East Agape Bible Reader
 
-قارئ ويب مستقل يعمل على GitHub Pages ويمكن تضمينه في صفحة WordPress عبر iframe عند سماح خطة WordPress بذلك.
+قارئ الكتاب المقدس العربي — ترجمة فاندايك، يعمل كتطبيق ويب قابل للتثبيت (PWA)، مع حزمة Android عبر Capacitor.
 
-## النشر على GitHub
-1. أنشئ مستودعاً عاماً جديداً باسم `east-agape-bible-reader`.
-2. ارفع الملفات الثلاثة: `index.html` و`style.css` و`app.js` (وREADME).
-3. افتح **Settings → Pages**.
-4. في **Build and deployment** اختر **Deploy from a branch**، ثم الفرع `main` والمجلد `/ (root)`، واضغط Save.
-5. انتظر حتى يظهر رابط GitHub Pages، غالباً `https://USERNAME.github.io/east-agape-bible-reader/`.
+## محتويات المشروع
+- `index.html`, `style.css`, `app.js`: واجهة القارئ ووظائفه.
+- `data/svd/svd.json`: بيانات الكتاب المقدس المحلية.
+- `manifest.json`: تعريف تطبيق PWA.
+- `service-worker.js`: تخزين ملفات التطبيق والبيانات محلياً للعمل دون اتصال بعد اكتمال أول تحميل.
+- `pwa-install.js`: زر التثبيت وتعليمات iPhone.
+- `icons/`: أيقونات PNG للويب وiOS.
 
-## إضافته إلى WordPress
-إذا كان محرر موقعك يسمح بعنصر HTML مخصص ووسم iframe، أضف كتلة **Custom HTML** والصق، مع استبدال الرابط برابط GitHub Pages الخاص بك:
+## نشر نسخة الموقع على GitHub Pages
+ارفع محتويات هذا المجلد إلى جذر مستودع GitHub، ثم من Settings → Pages اختر الفرع `main` والمجلد `/ (root)`. انتظر انتهاء النشر ثم افتح رابط Pages.
 
-```html
-<iframe
-  src="https://USERNAME.github.io/east-agape-bible-reader/"
-  title="قارئ الكتاب المقدس — ترجمة فاندايك"
-  loading="lazy"
-  style="width:100%;height:900px;border:0;border-radius:12px;max-width:100%;"
-  allow="clipboard-write; web-share">
-</iframe>
-```
+## تثبيت iPhone وiPad
+1. افتح رابط الموقع في Safari.
+2. اضغط زر المشاركة.
+3. اختر «إضافة إلى الشاشة الرئيسية».
+4. اضغط «إضافة».
+لا يوجد ملف APK لأجهزة Apple. التثبيت هنا يتم عبر PWA من Safari.
 
-يمكنك زيادة الارتفاع إلى 1100px إذا رغبت. بعض خطط WordPress.com تمنع iframe أو HTML المخصص؛ راجع توثيق خطتك. إذا حذف WordPress الوسم عند الحفظ، فهذه قيود خطة/استضافة وليست مشكلة في ملفات القارئ. راجع:
-https://wordpress.com/support/wordpress-editor/blocks/custom-html-block/
+## تثبيت Android والكمبيوتر
+- Android: افتح الموقع في Chrome، ثم استخدم زر «تثبيت التطبيق» أو قائمة المتصفح.
+- الكمبيوتر: Chrome أو Edge → قائمة المتصفح → تثبيت التطبيق، إذا كان المتصفح يدعم ذلك.
+
+يجب زيارة الموقع أولاً مع اتصال بالإنترنت وانتظار اكتمال تحميل التطبيق وبيانات الكتاب (ملف JSON المحلي). بعد ذلك يمكن القراءة دون اتصال. قد يدير نظام iOS مساحة التخزين المؤقت تلقائياً، لذلك يُنصح بفتح التطبيق دورياً.
+
+## إنشاء APK لأندرويد
+هذا المستودع يتضمن GitHub Actions workflow لبناء APK تجريبي قابل للتثبيت:
+1. ارفع جميع الملفات إلى GitHub.
+2. افتح تبويب Actions.
+3. اختر **Build Android APK** ثم **Run workflow**، أو ادفع تحديثاً للملفات ذات الصلة.
+4. بعد نجاح البناء، افتح نتيجة التشغيل ثم قسم **Artifacts**.
+5. نزّل `east-agape-android-apk` وافتح ملف ZIP الناتج لاستخراج `app-debug.apk`.
+
+هذا APK من نوع Debug للتجربة والتوزيع المباشر. قبل نشر التطبيق على Google Play أو التوزيع الرسمي طويل الأمد، يلزم إعداد توقيع Release بمفتاح خاص وحفظ أسراره في GitHub Secrets. لا تضع مفتاح التوقيع أو كلمات مروره داخل المستودع.
+
+## ملاحظة حول Android
+نسخة APK تُغلّف ملفات الويب المحلية داخل تطبيق Android باستخدام Capacitor. لا يلزم اتصال بالإنترنت لقراءة ملف الكتاب المحلي بعد تثبيت APK.
 
 ## مصدر النص
-بيانات فاندايك العربية (SVD) تُحمّل عند الحاجة من ملفات JSON في مستودع:
+بيانات فاندايك العربية (SVD) محفوظة محلياً في `data/svd/svd.json`. مصدر البيانات الأصلي:
 https://github.com/midvash/bible-data
-مسار البيانات المستخدم:
-`https://raw.githubusercontent.com/midvash/bible-data/main/versions/ar/svd/books/{OSIS}.json`
-
-مصدر ترجمة فاندايك ومعلومات الملكية العامة:
+ومعلومات الترجمة:
 https://ebible.org/bible/details.php?id=arb-vd
-
-## المزايا
-- الأسفار الـ66 والإصحاحات.
-- بحث في نص الكتاب المقدس (تحميل الأسفار عند البحث).
-- حفظ الآيات محلياً في متصفح الزائر.
-- نسخ ومشاركة الآيات.
-- تكبير وتصغير الخط وتصميم متجاوب RTL.
-
-ملاحظة: اتصال الإنترنت مطلوب لتحميل نصوص الأسفار. العلامات المحفوظة تبقى على الجهاز/المتصفح نفسه ولا تتم مزامنتها بين الأجهزة.

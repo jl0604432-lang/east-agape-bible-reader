@@ -1,0 +1,6 @@
+{
+  "appId": "org.eastagape.biblereader",
+  "appName": "East Agape Bible",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
