@@ -136,3 +136,32 @@
  .slides-picker-header{align-items:flex-start}
  .slides-picker-close{padding:8px 10px}
 }
+
+/* Compact numbered verse tiles: no verse-text preview in the picker */
+.slides-thumb{
+  min-height:104px;
+  max-height:130px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:4px;
+  padding:12px;
+}
+.slides-thumb-number{
+  font-size:12px;
+  color:#f1e9d7;
+}
+.slides-thumb-number-large{
+  display:block;
+  color:#fff;
+  font:700 clamp(30px,5vw,46px)/1.1 "Cairo",sans-serif;
+  direction:ltr;
+}
+.slides-thumb-mark{
+  left:8px;
+  top:8px;
+}
+@media(max-width:600px){
+  .slides-thumb{min-height:88px;max-height:105px}
+  .slides-thumb-number-large{font-size:32px}
+}

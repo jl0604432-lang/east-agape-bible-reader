@@ -1,4 +1,4 @@
-const CACHE_NAME = "east-agape-offline-v5";
+const CACHE_NAME = "east-agape-offline-v7";
 
 const FILES_TO_CACHE = [
   "./",

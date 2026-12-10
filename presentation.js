@@ -84,7 +84,7 @@
       if (!loadedVerses) return;
       chapterVerses = loadedVerses;
       verses = [...chapterVerses];
-      selectedNumbers = new Set(chapterVerses.map(v => Number(v.number)));
+      selectedNumbers = new Set();
       index = 0;
       previousFocus = document.activeElement;
       render();
@@ -113,13 +113,13 @@
         const number = document.createElement("span");
         number.className = "slides-thumb-number";
         number.textContent = `آية ${v.number}`;
-        const excerpt = document.createElement("span");
-        excerpt.className = "slides-thumb-text";
-        excerpt.textContent = v.text;
+        const verseNumber = document.createElement("span");
+        verseNumber.className = "slides-thumb-number-large";
+        verseNumber.textContent = String(v.number);
         const mark = document.createElement("span");
         mark.className = "slides-thumb-mark";
         mark.textContent = selectedNumbers.has(Number(v.number)) ? "✓" : "+";
-        card.append(number, excerpt, mark);
+        card.append(number, verseNumber, mark);
         card.addEventListener("click", () => {
           const n = Number(card.dataset.verse);
           if (selectedNumbers.has(n)) selectedNumbers.delete(n);
@@ -164,7 +164,7 @@
     pickerCloseButton?.addEventListener("click", showStage);
     cancelButton?.addEventListener("click", showStage);
     selectAllButton.addEventListener("click", () => {
-      selectedNumbers = new Set(chapterVerses.map(v => Number(v.number)));
+      selectedNumbers = new Set();
       buildThumbnails();
     });
     clearAllButton.addEventListener("click", () => {
