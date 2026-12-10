@@ -105,3 +105,11 @@ async function search(){
  }catch(e){status("تعذر إكمال البحث. يرجى المحاولة لاحقاً.");$("reading").textContent=e.message}
 }
 init();
+
+
+// Read-only state exposed for the verse presentation module.
+Object.defineProperties(window, {
+  currentBook: { get: () => currentBook, configurable: true },
+  currentChapter: { get: () => currentChapter, configurable: true },
+  currentData: { get: () => currentData, configurable: true }
+});

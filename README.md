@@ -44,3 +44,22 @@
 https://github.com/midvash/bible-data
 ومعلومات الترجمة:
 https://ebible.org/bible/details.php?id=arb-vd
+
+
+## عرض الآيات كسلايدات في الكنائس والاجتماعات
+افتح السفر والإصحاح في القارئ ثم اضغط زر **عرض الآيات**. تظهر كل آية منفردة بخط أبيض كبير على خلفية زيتية. استخدم أزرار السابق/التالي أو مفاتيح الأسهم/المسافة، ويمكن العرض بملء الشاشة عندما يدعم المتصفح ذلك.
+
+## تضمين القارئ في موقعك الخاص
+اترك GitHub Pages يستضيف التطبيق، ثم أضف iframe إلى صفحة موقعك. مثال للرابط الحالي:
+
+```html
+<iframe
+  src="https://jl0604432-lang.github.io/east-agape-bible-reader/"
+  title="الكتاب المقدس — East Agape"
+  loading="lazy"
+  style="width:100%;height:900px;border:0;border-radius:12px;"
+  allow="fullscreen; clipboard-write; web-share">
+</iframe>
+```
+
+إذا كان موقعك WordPress، أضف كتلة **HTML مخصص (Custom HTML)** والصق الكود. إذا منع محرر موقعك iframe، ضع رابطاً أو زرّاً يفتح التطبيق في نافذة جديدة. بعد رفع الملفات الجديدة إلى المستودع، انتظر انتهاء GitHub Pages ثم حدّث صفحة موقعك.

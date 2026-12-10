@@ -40,6 +40,7 @@
       <button id="fontUp" class="icon-btn" title="تكبير الخط">+</button>
       <button id="savedToggle" class="outline-btn">★ الآيات المحفوظة</button>
       <button id="installAppBtn" class="install-btn" type="button">⬇ تثبيت التطبيق</button>
+      <button id="slidesBtn" class="slides-btn" type="button">▣ عرض الآيات</button>
     </div>
   </header>
 
@@ -104,6 +105,20 @@
 
 </div>
 
+<section id="versePresentation" class="verse-presentation" hidden aria-label="عرض الآيات">
+  <button id="slidesClose" class="slides-close" type="button" aria-label="إغلاق العرض">×</button>
+  <div class="slides-content">
+    <div id="slideReference" class="slide-reference"></div>
+    <div id="slideVerse" class="slide-verse" aria-live="polite"></div>
+    <div id="slideCounter" class="slide-counter"></div>
+  </div>
+  <div class="slides-controls">
+    <button id="slidePrev" type="button">السابق</button>
+    <button id="slideNext" type="button">التالي</button>
+  </div>
+  <div class="slides-hint">استخدم ← و→ أو مفتاح المسافة للتنقل · Esc للخروج</div>
+</section>
+
 <div id="installDialog" class="install-dialog" hidden>
   <section class="install-card" role="dialog" aria-modal="true" aria-labelledby="installDialogTitle">
     <button id="closeInstallDialog" class="install-close" type="button" aria-label="إغلاق">×</button>
@@ -115,6 +130,7 @@
 
 <script src="app.js"></script>
 <script src="pwa-install.js"></script>
+<script src="presentation.js"></script>
 
 <script>
 if ("serviceWorker" in navigator) {

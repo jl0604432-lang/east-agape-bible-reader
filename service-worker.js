@@ -1,4 +1,4 @@
-const CACHE_NAME = "east-agape-offline-v2";
+const CACHE_NAME = "east-agape-offline-v3";
 
 const FILES_TO_CACHE = [
   "./",
@@ -6,6 +6,7 @@ const FILES_TO_CACHE = [
   "./style.css",
   "./app.js",
   "./pwa-install.js",
+  "./presentation.js",
   "./manifest.json",
   "./icons/east-agape-icon-192.png",
   "./icons/east-agape-icon-512.png",
