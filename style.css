@@ -54,3 +54,85 @@
 .slides-stage{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .slides-stage .slides-content{width:min(100%,1500px)}
 @media(max-width:600px){.slides-picker{padding:0}.slides-verse-list{max-height:53vh}.slides-verse-option{grid-template-columns:22px 62px 1fr;gap:7px;padding:8px}.slides-verse-option span{font-size:17px}}
+
+/* Reliable visibility for the verse picker and slide stage */
+#versePresentation[hidden],
+#slidesPicker[hidden],
+#slidesStage[hidden] { display: none !important; }
+#versePresentation:not([hidden]) { display: flex !important; }
+#slidesPicker:not([hidden]) { display: flex !important; }
+#slidesStage:not([hidden]) { display: flex !important; }
+
+/* In-slide verse picker: opened by tapping "الآية X من Y" */
+.slide-counter{
+  border:1px solid #ffffff80;
+  background:#ffffff18;
+  color:#fff;
+  border-radius:999px;
+  padding:8px 18px;
+  font:600 15px "Cairo",sans-serif;
+  cursor:pointer;
+  transition:background .15s ease, transform .15s ease;
+}
+.slide-counter:hover,.slide-counter:focus-visible{background:#ffffff30;outline:2px solid #f1e9d7;outline-offset:3px}
+.slides-picker{
+  width:min(1200px,100%);
+  height:100%;
+  max-height:100%;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:clamp(8px,2vw,24px);
+  box-sizing:border-box;
+  text-align:right;
+}
+.slides-picker[hidden]{display:none!important}
+.slides-picker-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.slides-picker h2{font:700 clamp(25px,3vw,38px) "Amiri",serif;color:#fff;margin:0}
+.slides-picker p{font:14px "Cairo",sans-serif;color:#e3e8d8;margin:4px 0 0}
+.slides-picker-close,.slides-picker-actions button,.slides-start,.slides-cancel{
+  border:1px solid #ffffffa8;border-radius:9px;padding:9px 16px;
+  font:700 14px "Cairo",sans-serif;cursor:pointer;
+}
+.slides-picker-close,.slides-picker-actions button,.slides-cancel{background:#ffffff18;color:#fff}
+.slides-picker-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#slidesSelectedCount{color:#f1e9d7;font:13px "Cairo",sans-serif;margin-inline-start:auto}
+.slides-verse-grid{
+  flex:1;min-height:0;overflow:auto;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));
+  gap:12px;padding:3px;
+  align-content:start;
+}
+.slides-thumb{
+  position:relative;min-height:130px;max-height:180px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:stretch;gap:8px;
+  text-align:right;padding:13px 14px 15px;
+  background:#43532c;color:#fff;border:2px solid #ffffff65;border-radius:12px;
+  cursor:pointer;font-family:"Cairo",sans-serif;
+  box-shadow:0 3px 12px #1c2a1640;
+}
+.slides-thumb:hover{border-color:#f1e9d7;transform:translateY(-1px)}
+.slides-thumb.is-selected{border-color:#f1e9d7;background:#687d47;box-shadow:0 0 0 1px #f1e9d7 inset}
+.slides-thumb-number{font-size:12px;font-weight:700;color:#f1e9d7}
+.slides-thumb-text{
+  font:17px/1.65 "Amiri",serif;color:#fff;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.slides-thumb-mark{
+  position:absolute;left:9px;top:8px;width:25px;height:25px;border-radius:50%;
+  display:grid;place-items:center;background:#ffffff25;color:#fff;font-size:15px;font-weight:700;
+}
+.slides-thumb.is-selected .slides-thumb-mark{background:#f1e9d7;color:#43532c}
+.slides-picker-footer{display:flex;justify-content:center;align-items:center;gap:10px;padding-top:2px}
+.slides-start{background:#fff;color:#43532c;min-width:190px}
+.slides-start:disabled{opacity:.45;cursor:not-allowed}
+.slides-cancel{min-width:100px}
+@media(max-width:600px){
+ .slides-picker{gap:10px;padding:4px}
+ .slides-verse-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .slides-thumb{min-height:116px;padding:10px}
+ .slides-thumb-text{font-size:15px}
+ #slidesSelectedCount{width:100%;margin:0}
+ .slides-picker-header{align-items:flex-start}
+ .slides-picker-close{padding:8px 10px}
+}

@@ -10,7 +10,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
 
   <meta name="theme-color" content="#183b32">
 
@@ -107,27 +107,39 @@
 
 <section id="versePresentation" class="verse-presentation" hidden aria-label="عرض الآيات">
   <button id="slidesClose" class="slides-close" type="button" aria-label="إغلاق العرض">×</button>
-  <div id="slidesPicker" class="slides-picker">
-    <h2>اختيار الآيات للعرض</h2>
-    <p id="slidesPickerReference">حدد الآيات التي تريد عرضها، أو اختر الكل.</p>
-    <div class="slides-picker-actions">
-      <button id="slidesSelectAll" type="button">اختيار الكل</button>
-      <button id="slidesClearAll" type="button">إلغاء الاختيار</button>
-    </div>
-    <div id="slidesVerseList" class="slides-verse-list"></div>
-    <button id="slidesStart" class="slides-start" type="button">ابدأ العرض</button>
-  </div>
-  <div id="slidesStage" class="slides-stage" hidden>
+
+  <div id="slidesStage" class="slides-stage">
     <div class="slides-content">
       <div id="slideReference" class="slide-reference"></div>
       <div id="slideVerse" class="slide-verse" aria-live="polite"></div>
-      <div id="slideCounter" class="slide-counter"></div>
+      <button id="slideCounter" class="slide-counter" type="button"
+        aria-label="اختيار الآيات" title="اضغط لاختيار الآيات">الآية 1 من 33</button>
     </div>
     <div class="slides-controls">
       <button id="slidePrev" type="button">السابق</button>
       <button id="slideNext" type="button">التالي</button>
     </div>
-    <div class="slides-hint">استخدم ← و→ أو مفتاح المسافة للتنقل · Esc للخروج</div>
+    <div class="slides-hint">اضغط على رقم الآية لاختيار آيات أخرى · استخدم ← و→ للتنقل · Esc للخروج</div>
+  </div>
+
+  <div id="slidesPicker" class="slides-picker" hidden>
+    <div class="slides-picker-header">
+      <div>
+        <h2>اختيار آيات الإصحاح</h2>
+        <p id="slidesPickerReference">اختر الآيات التي تريد عرضها.</p>
+      </div>
+      <button id="slidesPickerClose" class="slides-picker-close" type="button">العودة للعرض</button>
+    </div>
+    <div class="slides-picker-actions">
+      <button id="slidesSelectAll" type="button">اختيار الكل</button>
+      <button id="slidesClearAll" type="button">إلغاء الاختيار</button>
+      <span id="slidesSelectedCount" aria-live="polite"></span>
+    </div>
+    <div id="slidesVerseList" class="slides-verse-grid"></div>
+    <div class="slides-picker-footer">
+      <button id="slidesApply" class="slides-start" type="button">اعرض الآيات المحددة</button>
+      <button id="slidesCancel" class="slides-cancel" type="button">إلغاء</button>
+    </div>
   </div>
 </section>
 
@@ -142,12 +154,13 @@
 
 <script src="app.js"></script>
 <script src="pwa-install.js"></script>
-<script src="presentation.js"></script>
+<script src="presentation.js?v=6"></script>
 
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
+    navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
+      .then(registration => registration.update())
       .catch(error => console.error("Offline registration failed:", error));
   });
 }
