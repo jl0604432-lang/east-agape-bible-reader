@@ -21,11 +21,35 @@ function init(){
   $("savedToggle").onclick=showSaved;
   loadBook("Gen",1);
 }
-async function fetchBook(id){
-  if(cache.has(id))return cache.get(id);
-  const response=await fetch(DATA_ROOT+id+".json");
-  if(!response.ok)throw new Error("تعذر تحميل بيانات السفر ("+response.status+")");
-  const data=await response.json();cache.set(id,data);return data;
+let bibleDataPromise = null;
+
+async function fetchBook(id) {
+  if (cache.has(id)) return cache.get(id);
+
+  if (!bibleDataPromise) {
+    bibleDataPromise = fetch("./data/svd/svd.json")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("تعذر تحميل ملف الكتاب المقدس (" + response.status + ")");
+        }
+        return response.json();
+      })
+      .catch(error => {
+        bibleDataPromise = null;
+        throw error;
+      });
+  }
+
+  const bible = await bibleDataPromise;
+  const data = bible.books.find(book => book.book === id);
+
+  if (!data) {
+    throw new Error("لم يتم العثور على بيانات السفر: " + id);
+  }
+
+  cache.set(id, data);
+  return data;
+}
 }
 async function loadBook(id,chapter){
   searchMode=false;currentBook=BOOKS.find(b=>b.id===id);if(!currentBook)return;
