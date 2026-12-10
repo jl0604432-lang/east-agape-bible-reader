@@ -49,7 +49,7 @@ async function fetchBook(id) {
 
   cache.set(id, data);
   return data;
-}
+
 }
 async function loadBook(id,chapter){
   searchMode=false;currentBook=BOOKS.find(b=>b.id===id);if(!currentBook)return;
