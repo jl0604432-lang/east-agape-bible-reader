@@ -174,6 +174,18 @@
         .font-reading-merriweather { font-family: 'Merriweather', 'Amiri', serif; line-height: 1.9; }
         .font-reading-inter { font-family: 'Inter', 'Cairo', sans-serif; line-height: 1.85; }
 
+        /* Devotion Rich Content Styling */
+        .devotion-content p { margin-bottom: 0.65rem; }
+        .devotion-content p:last-child { margin-bottom: 0; }
+        .devotion-content ul, .devotion-content ol { padding-inline-start: 1.25rem; margin-bottom: 0.65rem; list-style: disc; }
+        .devotion-content blockquote {
+            border-inline-start: 3px solid var(--accent-gold);
+            padding-inline-start: 0.75rem;
+            margin: 0.6rem 0;
+            opacity: 0.92;
+            font-style: italic;
+        }
+
         /* Colored Language Badges */
         .lang-badge {
             display: inline-flex;
@@ -295,7 +307,7 @@
                 <button onclick="openReflectionsModal()"
                         class="action-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold"
                         style="border-color: var(--accent-gold);"
-                        title="التأملات (WordPress)">
+                        title="التأملات (eastagape.org)">
                     <span>تأملات</span>
                 </button>
 
@@ -471,16 +483,17 @@
         <section id="chapter-reflections-section" class="mt-10 p-5 rounded-2xl surface-card space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <h3 class="text-base font-bold" style="color: var(--accent);">تأملات مرتبطة بالمقطع الحالي (WordPress)</h3>
+                    <h3 class="text-base font-bold" style="color: var(--accent);">تأملات المقطع الحالي (eag_devotion)</h3>
                     <p id="reflections-context-label" class="text-xs opacity-70">سفر التكوين — الإصحاح 1</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="fetchReflectionsFromWordPress(true)" class="action-btn px-3 py-1.5 rounded-xl text-xs font-bold">تحديث التأملات</button>
-                    <button onclick="openReflectionsModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">إعداد المصدر وفتح الكل</button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="fetchReflectionsFromWordPress(true, false)" class="action-btn px-3 py-1.5 rounded-xl text-xs font-bold">تحديث</button>
+                    <button onclick="fetchReflectionsFromWordPress(true, true)" class="action-btn px-3 py-1.5 rounded-xl text-xs font-bold">أحدث التأملات</button>
+                    <button onclick="openReflectionsModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">فتح نافذة التأملات</button>
                 </div>
             </div>
-            <div id="inline-reflections-list" class="space-y-2.5 text-sm">
-                <p class="text-xs opacity-70">اضغط «تحديث التأملات» أو «إعداد المصدر وفتح الكل» لجلب التأملات من موقع WordPress الخاص بك.</p>
+            <div id="inline-reflections-list" class="space-y-3 text-sm">
+                <p class="text-xs opacity-70">جارٍ تحميل التأملات من eastagape.org...</p>
             </div>
         </section>
 
@@ -521,24 +534,28 @@
         </div>
     </div>
 
-    <!-- Reflections Modal (WordPress REST API) -->
+    <!-- Reflections Modal (WordPress REST API - eag_devotion) -->
     <div id="reflections-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
         <div class="surface-card w-full max-w-3xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
             <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
-                <h3 class="text-lg font-bold" style="color: var(--accent);">التأملات الديناميكية (WordPress)</h3>
+                <div>
+                    <h3 class="text-lg font-bold" style="color: var(--accent);">التأملات الروحية — أغابي الشرق</h3>
+                    <p class="text-[11px] opacity-65" dir="ltr">https://eastagape.org • eag_devotion</p>
+                </div>
                 <button onclick="closeModal('reflections-modal')" class="p-1.5 rounded-lg hover:bg-black/10">✕</button>
             </div>
-            <div class="p-4 border-b space-y-2" style="border-color: var(--border-color);">
-                <div class="flex flex-wrap items-center gap-2">
-                    <input id="wp-site-url-input" type="url" dir="ltr"
-                           placeholder="https://your-wordpress-site.com"
-                           class="flex-1 min-w-[220px] px-3 py-2 rounded-xl text-xs border outline-none"
-                           style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-primary);">
-                    <button onclick="saveAndFetchWpReflections()" class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">
-                        حفظ وجلب التأملات
-                    </button>
+            <div class="p-4 border-b space-y-2.5" style="border-color: var(--border-color);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p id="wp-reflections-status" class="text-xs font-semibold opacity-80">الموضع الحالي: التكوين — الإصحاح 1</p>
+                    <div class="flex items-center gap-2">
+                        <button onclick="fetchReflectionsFromWordPress(true, false)" class="action-btn px-3 py-1.5 rounded-xl text-xs font-bold">
+                            مطابقة الإصحاح الحالي
+                        </button>
+                        <button onclick="fetchReflectionsFromWordPress(true, true)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">
+                            أحدث التأملات المنشورة
+                        </button>
+                    </div>
                 </div>
-                <p id="wp-reflections-status" class="text-xs opacity-75">الموضع الحالي: التكوين — الإصحاح 1</p>
             </div>
             <div id="modal-reflections-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
         </div>
@@ -691,6 +708,9 @@
         const GETBIBLE_V2_BASE = "https://api.getbible.net/v2";
         const JESUIT_LOCAL_JSON = "./jesuit_perfect.json";
         const CACHE_PREFIX = "agape_v10_";
+        const WP_OFFICIAL_BASE = "https://eastagape.org";
+        const WP_DEVOTION_ENDPOINT = `${WP_OFFICIAL_BASE}/wp-json/wp/v2/eag_devotion`;
+        const WP_SESSION_KEY = "agape_v10_eag_devotion_pool_v1";
 
         const NT_ONLY_CODES = new Set(["TR", "SBLGNT", "WHNU", "NA28", "NESTLE", "THGNT", "RP"]);
 
@@ -816,7 +836,6 @@
         let orderedGroups = JSON.parse(JSON.stringify(FALLBACK_GROUPS));
         let activeTranslation = localStorage.getItem("agape_v10_ver") || "SVD";
         let activeSecondaryTranslation = localStorage.getItem("agape_v10_sec_ver") || "ESV";
-        let wpSiteUrl = localStorage.getItem("agape_v10_wp_url") || "";
         let jesuitDataCache = null;
 
         function buildBooksList(includeDeutero) {
@@ -894,12 +913,33 @@
             return NT_ONLY_CODES.has(String(code || "").toUpperCase());
         }
 
-        function cleanVerseHtml(raw) {
+        function cleanPlainText(raw) {
             if (!raw) return "";
             const div = document.createElement("div");
             div.innerHTML = String(raw).replace(/<br\s*\/?>/gi, " ");
             div.querySelectorAll("sup, .footnote, .crossref").forEach(el => el.remove());
             return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+        }
+
+        function sanitizeDevotionHtml(rawHtml) {
+            if (!rawHtml) return "";
+            const template = document.createElement("template");
+            template.innerHTML = String(rawHtml);
+            template.content.querySelectorAll("script, iframe, object, embed, form, input, button, style, link").forEach(el => el.remove());
+            template.content.querySelectorAll("*").forEach(el => {
+                [...el.attributes].forEach(attr => {
+                    const name = attr.name.toLowerCase();
+                    if (name.startsWith("on") || (name === "href" && /^\s*javascript:/i.test(attr.value))) {
+                        el.removeAttribute(attr.name);
+                    }
+                });
+                if (el.tagName === "A") {
+                    el.setAttribute("target", "_blank");
+                    el.setAttribute("rel", "noopener noreferrer");
+                    el.classList.add("underline", "font-bold");
+                }
+            });
+            return template.innerHTML.trim();
         }
 
         function stripTashkeel(text) {
@@ -926,16 +966,21 @@
                 if (k && k.startsWith(CACHE_PREFIX)) keys.push(k);
             }
             keys.forEach(k => localStorage.removeItem(k));
+            try { sessionStorage.removeItem(WP_SESSION_KEY); } catch (_) {}
             jesuitDataCache = null;
-            showToast("تم مسح الأصحاحات المخزّنة مؤقتاً");
+            showToast("تم مسح الأصحاحات والتأملات المخزّنة مؤقتاً");
             loadChapter(true);
+            fetchReflectionsFromWordPress(false, false, true);
         }
 
-        async function fetchJsonSafe(url, timeoutMs = 8500) {
+        async function fetchJsonSafe(url, timeoutMs = 9000) {
             const ctrl = new AbortController();
             const timer = setTimeout(() => ctrl.abort(), timeoutMs);
             try {
-                const res = await fetch(url, { signal: ctrl.signal });
+                const res = await fetch(url, {
+                    signal: ctrl.signal,
+                    headers: { "Accept": "application/json" }
+                });
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 return await res.json();
             } finally { clearTimeout(timer); }
@@ -1258,10 +1303,10 @@
 
             return candidates
                 .map((v, idx) => {
-                    if (typeof v === "string") return { verse: idx + 1, text: cleanVerseHtml(v) };
+                    if (typeof v === "string") return { verse: idx + 1, text: cleanPlainText(v) };
                     return {
                         verse: parseInt(v.verse ?? v.verse_number ?? v.num ?? (idx + 1), 10) || (idx + 1),
-                        text: cleanVerseHtml(v.text ?? v.content ?? v.body ?? "")
+                        text: cleanPlainText(v.text ?? v.content ?? v.body ?? "")
                     };
                 })
                 .filter(v => v.text.length > 0);
@@ -1280,7 +1325,7 @@
             return list
                 .map((v, idx) => ({
                     verse: parseInt(v.verse ?? v.verse_nr ?? (idx + 1), 10) || (idx + 1),
-                    text: cleanVerseHtml(v.text ?? "")
+                    text: cleanPlainText(v.text ?? "")
                 }))
                 .filter(v => v.text.length > 0);
         }
@@ -1309,7 +1354,7 @@
                     const verses = rawBolls
                         .map((item, idx) => ({
                             verse: parseInt(item.verse, 10) || (idx + 1),
-                            text: cleanVerseHtml(item.text)
+                            text: cleanPlainText(item.text)
                         }))
                         .filter(v => v.text.length > 0);
                     if (verses.length > 0) {
@@ -1445,6 +1490,8 @@
             if (isCompareMode) {
                 renderComparisonColumn(book, chap, seq, forceRefresh);
             }
+
+            fetchReflectionsFromWordPress(false, false, forceRefresh);
         }
 
         async function renderComparisonColumn(book, chap, seq, forceRefresh = false) {
@@ -1699,53 +1746,133 @@
             }, 2200);
         }
 
-        // WordPress Dynamic Reflections Integration
-        function normalizeWpBaseUrl(raw) {
-            const trimmed = String(raw || "").trim().replace(/\/+$/, "");
-            if (!trimmed) return "";
-            if (!/^https?:\/\//i.test(trimmed)) return "https://" + trimmed;
-            return trimmed;
+        // =====================================================================
+        // WordPress Dynamic Devotions Integration (https://eastagape.org / eag_devotion)
+        // =====================================================================
+        function readDevotionsSessionCache() {
+            try {
+                const raw = sessionStorage.getItem(WP_SESSION_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.items) && (Date.now() - parsed.ts < 15 * 60 * 1000)) {
+                    return parsed.items;
+                }
+            } catch (_) {}
+            return null;
         }
 
-        function openReflectionsModal() {
-            const input = document.getElementById("wp-site-url-input");
-            if (input) input.value = wpSiteUrl;
-            openModal("reflections-modal");
-            fetchReflectionsFromWordPress(false);
+        function writeDevotionsSessionCache(items) {
+            try {
+                sessionStorage.setItem(WP_SESSION_KEY, JSON.stringify({ ts: Date.now(), items }));
+            } catch (_) {}
         }
 
-        function saveAndFetchWpReflections() {
-            const input = document.getElementById("wp-site-url-input");
-            wpSiteUrl = normalizeWpBaseUrl(input?.value || "");
-            localStorage.setItem("agape_v10_wp_url", wpSiteUrl);
-            if (!wpSiteUrl) {
-                showToast("أدخل رابط موقع WordPress أولاً");
-                return;
+        async function loadAllDevotionsFromSite(forceRefresh = false) {
+            if (!forceRefresh) {
+                const cached = readDevotionsSessionCache();
+                if (cached && cached.length > 0) return cached;
             }
-            fetchReflectionsFromWordPress(true);
+
+            const url = `${WP_DEVOTION_ENDPOINT}?per_page=50&_embed=1`;
+            const data = await fetchJsonSafe(url, 9000);
+            if (!Array.isArray(data)) {
+                throw new Error("Unexpected WordPress response format");
+            }
+            writeDevotionsSessionCache(data);
+            return data;
         }
 
-        function renderReflectionsCards(posts, targetIds) {
-            const book = books[state.bookIndex] || books[0];
-            const chap = book.chapters[state.chapterIndex] || book.chapters[0];
-            const activeVerse = currentSelectedVerseIndex !== null ? currentChapterVerses[currentSelectedVerseIndex] : null;
+        function collectPostSearchBlob(post) {
+            const parts = [];
+            const title = cleanPlainText(post?.title?.rendered || post?.title || "");
+            const content = cleanPlainText(post?.content?.rendered || post?.content || "");
+            const excerpt = cleanPlainText(post?.excerpt?.rendered || post?.excerpt || "");
+            const slug = String(post?.slug || "");
+            parts.push(title, content, excerpt, slug);
 
+            const collectObjStrings = (obj, depth = 0) => {
+                if (!obj || depth > 4) return;
+                if (typeof obj === "string" || typeof obj === "number") {
+                    parts.push(String(obj));
+                    return;
+                }
+                if (Array.isArray(obj)) {
+                    obj.slice(0, 25).forEach(v => collectObjStrings(v, depth + 1));
+                    return;
+                }
+                if (typeof obj === "object") {
+                    Object.values(obj).slice(0, 25).forEach(v => collectObjStrings(v, depth + 1));
+                }
+            };
+
+            collectObjStrings(post?.meta);
+            collectObjStrings(post?.acf);
+            collectObjStrings(post?._embedded?.["wp:term"]);
+
+            return stripTashkeel(parts.join(" ")).toLowerCase();
+        }
+
+        function filterDevotionsForContext(allPosts, book, chapterNum, verseNum = null) {
+            const bookAliases = [
+                stripTashkeel(book.ar || "").toLowerCase(),
+                stripTashkeel(book.fullTitle || "").toLowerCase(),
+                String(book.en || "").toLowerCase(),
+                String(book.slug || "").toLowerCase()
+            ].filter(Boolean);
+
+            const chapPatterns = [
+                `الاصحاح ${chapterNum}`,
+                `الإصحاح ${chapterNum}`,
+                `اصحاح ${chapterNum}`,
+                `إصحاح ${chapterNum}`,
+                `chapter ${chapterNum}`,
+                `:${chapterNum}`,
+                ` ${chapterNum}:`
+            ].map(s => stripTashkeel(s).toLowerCase());
+
+            const scored = allPosts.map(post => {
+                const blob = collectPostSearchBlob(post);
+                const hasBook = bookAliases.some(alias => alias && blob.includes(alias));
+                const hasChapter = chapPatterns.some(pat => pat && blob.includes(pat));
+                const hasVerse = verseNum ? blob.includes(`:${verseNum}`) || blob.includes(`آية ${verseNum}`) || blob.includes(`اية ${verseNum}`) : false;
+
+                let score = 0;
+                if (hasBook) score += 10;
+                if (hasBook && hasChapter) score += 25;
+                if (hasBook && hasChapter && hasVerse) score += 15;
+
+                return { post, score, hasBook, hasChapter };
+            });
+
+            const matched = scored
+                .filter(entry => entry.score >= 10)
+                .sort((a, b) => b.score - a.score)
+                .map(entry => entry.post);
+
+            return matched;
+        }
+
+        function renderDevotionsList(posts, targetIds, metaInfo) {
             const html = posts.map(post => {
-                const title = cleanVerseHtml(post.title?.rendered || post.title || "تأمل");
-                const rawExcerpt = post.excerpt?.rendered || post.content?.rendered || "";
-                const excerpt = cleanVerseHtml(rawExcerpt).slice(0, 260);
-                const link = post.link || "#";
-                const dateStr = post.date ? new Date(post.date).toLocaleDateString("ar-EG") : "";
+                const title = cleanPlainText(post?.title?.rendered || post?.title || "تأمل روحي");
+                const safeBodyHtml = sanitizeDevotionHtml(post?.content?.rendered || post?.excerpt?.rendered || "");
+                const link = post?.link || WP_OFFICIAL_BASE;
+                const dateStr = post?.date
+                    ? new Date(post.date).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" })
+                    : "";
 
                 return `
-                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-main); border-color: var(--border-color);">
-                        <div class="flex items-center justify-between gap-2">
-                            <h4 class="font-bold text-sm" style="color: var(--accent);">${title}</h4>
-                            ${dateStr ? `<span class="text-[11px] opacity-60">${dateStr}</span>` : ""}
+                    <article class="p-4 rounded-2xl border space-y-2.5 shadow-sm" style="background-color: var(--bg-main); border-color: var(--border-color);">
+                        <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b" style="border-color: var(--border-color);">
+                            <h4 class="font-bold text-base font-amiri" style="color: var(--accent);">${title}</h4>
+                            ${dateStr ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--text-secondary);">${dateStr}</span>` : ""}
                         </div>
-                        <p class="text-xs leading-relaxed opacity-85">${excerpt}${excerpt.length >= 260 ? "..." : ""}</p>
-                        ${link && link !== "#" ? `<a href="${link}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold underline" style="color: var(--accent-gold);">قراءة التأمل كاملاً ↗</a>` : ""}
-                    </div>
+                        <div class="devotion-content text-sm leading-relaxed opacity-95">${safeBodyHtml || "<p class='opacity-70'>لا يوجد نص إضافي.</p>"}</div>
+                        <div class="pt-1 flex items-center justify-between text-xs">
+                            <span class="opacity-60">East Agape</span>
+                            <a href="${link}" target="_blank" rel="noopener noreferrer" class="font-bold underline" style="color: var(--accent-gold);">فتح المقال في الموقع ↗</a>
+                        </div>
+                    </article>
                 `;
             }).join("");
 
@@ -1754,65 +1881,76 @@
                 if (el) el.innerHTML = html;
             });
 
-            const ctxStr = activeVerse
-                ? `${book.ar} ${chap.chapter}: ${activeVerse.verse}`
-                : `${book.ar} — الإصحاح ${chap.chapter}`;
             const st = document.getElementById("wp-reflections-status");
-            if (st) st.textContent = `تم جلب ${posts.length} تأمل من WordPress (${ctxStr})`;
+            if (st) st.textContent = metaInfo;
         }
 
-        async function fetchReflectionsFromWordPress(showFeedbackToast = false) {
+        function openReflectionsModal() {
+            openModal("reflections-modal");
+            fetchReflectionsFromWordPress(false, false, false);
+        }
+
+        async function fetchReflectionsFromWordPress(showFeedbackToast = false, forceLatest = false, forceRefresh = false) {
             const book = books[state.bookIndex] || books[0];
             const chap = book.chapters[state.chapterIndex] || book.chapters[0];
             const activeVerse = currentSelectedVerseIndex !== null ? currentChapterVerses[currentSelectedVerseIndex] : null;
+            const verseNum = activeVerse ? activeVerse.verse : null;
 
             const statusEl = document.getElementById("wp-reflections-status");
             const inlineList = document.getElementById("inline-reflections-list");
             const modalList = document.getElementById("modal-reflections-list");
 
-            if (!wpSiteUrl) {
-                const msg = '<p class="text-xs opacity-75">لم يتم ضبط رابط WordPress بعد. اضغط «إعداد المصدر وفتح الكل» لإدخال رابط موقعك وجلب التأملات تلقائياً.</p>';
-                if (inlineList) inlineList.innerHTML = msg;
-                if (modalList) modalList.innerHTML = msg;
-                if (statusEl) statusEl.textContent = "يرجى إدخال رابط موقع WordPress (مثال: https://example.com)";
-                return;
+            const loadingHtml = '<p class="text-xs opacity-75 py-2">جارٍ جلب التأملات من eastagape.org...</p>';
+            if (inlineList && !inlineList.innerHTML.trim()) inlineList.innerHTML = loadingHtml;
+            if (modalList && !modalList.classList.contains("hidden")) {
+                modalList.innerHTML = loadingHtml;
+            }
+            if (statusEl) {
+                statusEl.textContent = `جارٍ الاتصال بـ eastagape.org (${book.ar} — إصحاح ${chap.chapter})...`;
             }
 
-            if (statusEl) statusEl.textContent = "جارٍ الاتصال بـ WordPress REST API...";
-
-            const searchTerms = activeVerse
-                ? [`${book.ar} ${chap.chapter}:${activeVerse.verse}`, `${book.ar} ${chap.chapter}`, book.ar]
-                : [`${book.ar} ${chap.chapter}`, book.ar, ""];
-
             try {
-                let posts = [];
-                for (const term of searchTerms) {
-                    const queryPart = term ? `&search=${encodeURIComponent(term)}` : "";
-                    const endpoint = `${wpSiteUrl}/wp-json/wp/v2/posts?per_page=5${queryPart}`;
-                    const res = await fetchJsonSafe(endpoint, 8000);
-                    if (Array.isArray(res) && res.length > 0) {
-                        posts = res;
-                        break;
-                    }
-                }
+                const allDevotions = await loadAllDevotionsFromSite(forceRefresh);
 
-                if (posts.length === 0) {
-                    const emptyMsg = `<p class="text-xs opacity-70">لا توجد تأملات منشورة مطابقة لـ «${book.ar} ${chap.chapter}» في موقع WordPress حالياً.</p>`;
+                if (!allDevotions || allDevotions.length === 0) {
+                    const emptyMsg = '<p class="text-xs opacity-75">لا توجد تأملات منشورة في الموقع حالياً.</p>';
                     if (inlineList) inlineList.innerHTML = emptyMsg;
                     if (modalList) modalList.innerHTML = emptyMsg;
-                    if (statusEl) statusEl.textContent = "تم الاتصال بنجاح — لا توجد مقالات مطابقة لهذا المقطع.";
-                    if (showFeedbackToast) showToast("لا توجد تأملات مطابقة حالياً");
+                    if (statusEl) statusEl.textContent = "لا توجد تأملات متاحة حالياً.";
                     return;
                 }
 
-                renderReflectionsCards(posts, ["inline-reflections-list", "modal-reflections-list"]);
-                if (showFeedbackToast) showToast("تم تحديث التأملات من WordPress");
+                let selectedPosts = [];
+                let modeLabel = "";
+
+                if (!forceLatest) {
+                    selectedPosts = filterDevotionsForContext(allDevotions, book, chap.chapter, verseNum);
+                }
+
+                if (selectedPosts.length > 0) {
+                    modeLabel = `تأملات مطابقة لـ «${book.ar} — إصحاح ${chap.chapter}${verseNum ? `:${verseNum}` : ""}» (${selectedPosts.length})`;
+                } else {
+                    selectedPosts = allDevotions.slice(0, 6);
+                    modeLabel = forceLatest
+                        ? `أحدث التأملات المنشورة (${selectedPosts.length})`
+                        : `لا يوجد تأمل مخصص لـ «${book.ar} ${chap.chapter}» — عرض أحدث التأملات المنشورة (${selectedPosts.length})`;
+                }
+
+                renderDevotionsList(selectedPosts, ["inline-reflections-list", "modal-reflections-list"], modeLabel);
+                if (showFeedbackToast) showToast("تم تحديث التأملات");
             } catch (_) {
-                const errMsg = `<p class="text-xs text-rose-500 font-semibold">تعذّر جلب التأملات من WordPress (تحقق من صحة الرابط أو إعدادات CORS في الخادم).</p>`;
-                if (inlineList) inlineList.innerHTML = errMsg;
-                if (modalList) modalList.innerHTML = errMsg;
-                if (statusEl) statusEl.textContent = "تعذّر الاتصال بواجهة WordPress REST API.";
-                if (showFeedbackToast) showToast("تعذّر جلب التأملات من WordPress");
+                const errHtml = `
+                    <div class="p-3.5 rounded-xl border text-xs space-y-2" style="border-color: var(--border-color);">
+                        <p class="text-rose-500 font-bold">تعذّر الاتصال بـ https://eastagape.org (قد يكون الخادم بطيئاً أو يمنع طلبات CORS من المتصفح).</p>
+                        <button onclick="fetchReflectionsFromWordPress(true, true, true)" class="px-3 py-1.5 rounded-lg font-bold text-white" style="background-color: var(--accent);">
+                            إعادة المحاولة
+                        </button>
+                    </div>
+                `;
+                if (inlineList) inlineList.innerHTML = errHtml;
+                if (modalList) modalList.innerHTML = errHtml;
+                if (statusEl) statusEl.textContent = "تعذّر جلب التأملات حالياً (مشكلة اتصال أو CORS).";
+                if (showFeedbackToast) showToast("تعذّر جلب التأملات من الموقع");
             }
         }
 
@@ -2188,7 +2326,6 @@
 
             await loadLiveTranslationsFromBolls();
             await loadChapter();
-            if (wpSiteUrl) fetchReflectionsFromWordPress(false);
         });
     </script>
 </body>
