@@ -1,168 +1,2195 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>East Agape v10 | أغابي الشرق</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <title>الكتاب المقدس | East Agape</title>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'amiri': ['"Amiri"', 'serif'],
+                        'scheherazade': ['"Scheherazade New"', 'serif'],
+                        'gentium': ['"Gentium Plus"', 'serif'],
+                        'merriweather': ['"Merriweather"', 'serif'],
+                        'inter': ['"Inter"', 'sans-serif'],
+                        'cairo': ['"Cairo"', 'sans-serif'],
+                    },
+                    colors: {
+                        agape: {
+                            500: '#2d7d9a',
+                            600: '#23647d',
+                            700: '#1d5166',
+                            gold: '#c6a052',
+                            'gold-light': '#e8d8b0',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
 
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=8">
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-surface: #f8fafc;
+            --bg-elevated: #f1f5f9;
+            --bg-header: rgba(255, 255, 255, 0.94);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --accent: #23647d;
+            --accent-soft: rgba(35, 100, 125, 0.11);
+            --accent-gold: #c6a052;
+            --verse-hover: rgba(45, 125, 154, 0.08);
+            --hl-yellow: rgba(254, 240, 138, 0.72);
+            --hl-green: rgba(187, 247, 208, 0.72);
+        }
 
-  <meta name="theme-color" content="#183b32">
+        [data-theme="sepia"] {
+            --bg-main: #f6f1e6;
+            --bg-surface: #ede5d4;
+            --bg-elevated: #e3d8c1;
+            --bg-header: rgba(246, 241, 230, 0.95);
+            --text-primary: #3b2f24;
+            --text-secondary: #766454;
+            --border-color: #dcd1bc;
+            --accent: #1d5166;
+            --accent-soft: rgba(29, 81, 102, 0.11);
+            --accent-gold: #b08b3e;
+            --verse-hover: rgba(176, 139, 62, 0.12);
+            --hl-yellow: rgba(234, 179, 8, 0.28);
+            --hl-green: rgba(34, 197, 94, 0.26);
+        }
 
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Agape Bible">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-elevated: #273549;
+            --bg-header: rgba(15, 23, 42, 0.95);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --accent: #5cb4d4;
+            --accent-soft: rgba(92, 180, 212, 0.15);
+            --accent-gold: #d4b46c;
+            --verse-hover: rgba(92, 180, 212, 0.12);
+            --hl-yellow: rgba(234, 179, 8, 0.28);
+            --hl-green: rgba(34, 197, 94, 0.28);
+        }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Cairo', 'Inter', sans-serif;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            overflow-x: hidden;
+        }
+
+        .app-header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+        }
+
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+        }
+
+        .control-select {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .control-select:focus, .control-select:hover {
+            border-color: var(--accent);
+        }
+
+        .action-btn {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            transition: all 0.15s ease;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background-color: var(--bg-elevated);
+        }
+
+        .action-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .verse-item {
+            transition: background-color 0.15s ease, outline-color 0.15s ease;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 0.7rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .verse-item:hover {
+            background-color: var(--verse-hover);
+        }
+
+        .verse-item.selected {
+            outline: 2px solid var(--accent);
+            background-color: var(--verse-hover);
+        }
+
+        .verse-item.hl-yellow { background-color: var(--hl-yellow); }
+        .verse-item.hl-green { background-color: var(--hl-green); }
+
+        .verse-num {
+            color: var(--accent-gold);
+            font-family: 'Cairo', 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.72em;
+            vertical-align: super;
+            margin-inline-end: 0.35rem;
+            user-select: none;
+            opacity: 0.92;
+        }
+
+        .font-reading-amiri { font-family: 'Amiri', 'Gentium Plus', 'Inter', serif; line-height: 2.0; }
+        .font-reading-scheherazade { font-family: 'Scheherazade New', 'Gentium Plus', 'Inter', serif; line-height: 2.0; }
+        .font-reading-gentium { font-family: 'Gentium Plus', 'Amiri', serif; line-height: 1.9; }
+        .font-reading-merriweather { font-family: 'Merriweather', 'Amiri', serif; line-height: 1.9; }
+        .font-reading-inter { font-family: 'Inter', 'Cairo', sans-serif; line-height: 1.85; }
+
+        /* Colored Language Badges */
+        .lang-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.12rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+        .badge-ar { background-color: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .badge-el { background-color: rgba(59, 130, 246, 0.15); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.35); }
+        .badge-en { background-color: rgba(139, 92, 246, 0.15); color: #8B5CF6; border: 1px solid rgba(139, 92, 246, 0.35); }
+        .badge-he { background-color: rgba(245, 158, 11, 0.16); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.38); }
+        .badge-other { background-color: rgba(100, 116, 139, 0.15); color: #64748B; border: 1px solid rgba(100, 116, 139, 0.32); }
+
+        .custom-dropdown-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.25);
+        }
+
+        .custom-dropdown-item:hover {
+            background-color: var(--bg-elevated);
+        }
+
+        #verse-action-bar {
+            transition: transform 0.22s ease, opacity 0.2s ease;
+        }
+        #verse-action-bar.hidden-bar {
+            transform: translate(-50%, 140%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #verse-action-bar.visible-bar {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .pres-select {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 0.6rem;
+            padding: 0.35rem 0.65rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+        .pres-select option {
+            background-color: #0d1b2a;
+            color: #ffffff;
+        }
+        .pres-verse-pill {
+            min-width: 2rem;
+            height: 2rem;
+            padding: 0 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background-color: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .pres-verse-pill.active {
+            background-color: #c6a052;
+            border-color: #e8d8b0;
+            color: #08101c;
+        }
+        .pres-theme-midnight { background-image: linear-gradient(135deg, #0a1624 0%, #12293e 55%, #08101c 100%); color: #ffffff; }
+    </style>
 </head>
+<body data-theme="sepia" class="min-h-screen flex flex-col">
 
-<body>
-
-<div class="reader">
-
-  <header class="top">
-    <div class="brand">
-      <div class="mark">✦</div>
-      <div>
-        <div class="brand-title">الكتاب المقدس</div>
-        <div class="brand-sub">ترجمة فاندايك · East Agape</div>
-      </div>
+    <!-- Reading Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none">
+        <div id="reading-progress-fill" class="h-full w-0 transition-[width] duration-150" style="background: linear-gradient(90deg, var(--accent), var(--accent-gold));"></div>
     </div>
 
-    <div class="top-actions">
-      <button id="fontDown" class="icon-btn" title="تصغير الخط">−</button>
-      <button id="fontUp" class="icon-btn" title="تكبير الخط">+</button>
-      <button id="savedToggle" class="outline-btn">★ الآيات المحفوظة</button>
-      <button id="installAppBtn" class="install-btn" type="button">⬇ تثبيت التطبيق</button>
-      <button id="slidesBtn" class="slides-btn" type="button">▣ عرض الآيات</button>
+    <!-- Sticky Header & Smart Navigation Bar -->
+    <header class="app-header sticky top-0 z-40 w-full shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 border-b" style="border-color: var(--border-color);">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="openModal('index-modal')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-agape-500 to-agape-700 flex items-center justify-center shadow-sm border border-agape-gold/40 shrink-0">
+                    <svg class="w-5 h-5 text-agape-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M12 3v18M7 8h10" />
+                    </svg>
+                </div>
+                <div class="hidden sm:block leading-tight">
+                    <h1 class="text-sm font-bold flex items-center gap-1.5" style="color: var(--accent);">
+                        <span>East Agape</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-agape-gold/20 text-agape-gold font-bold">v10</span>
+                    </h1>
+                    <p class="text-[11px]" style="color: var(--text-secondary);">أغابي الشرق</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap justify-end">
+                <!-- 3 Lighting Modes -->
+                <div class="flex items-center rounded-xl border p-0.5" style="background-color: var(--bg-surface); border-color: var(--border-color);" title="أوضاع الإضاءة">
+                    <button onclick="setTheme('light')" id="theme-btn-light" class="px-2 py-1 rounded-lg text-[11px] font-bold transition" title="نهاري">☀</button>
+                    <button onclick="setTheme('sepia')" id="theme-btn-sepia" class="px-2 py-1 rounded-lg text-[11px] font-bold transition" title="سيبيا دافئ">📜</button>
+                    <button onclick="setTheme('dark')" id="theme-btn-dark" class="px-2 py-1 rounded-lg text-[11px] font-bold transition" title="ليلي">🌙</button>
+                </div>
+
+                <!-- Parallel Mode -->
+                <button id="compare-toggle-btn" onclick="toggleCompareMode()"
+                        class="action-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold"
+                        title="القراءة المتوازية">
+                    <span>قراءة متوازية</span>
+                </button>
+
+                <!-- WordPress Reflections Button -->
+                <button onclick="openReflectionsModal()"
+                        class="action-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold"
+                        style="border-color: var(--accent-gold);"
+                        title="التأملات (WordPress)">
+                    <span>تأملات</span>
+                </button>
+
+                <!-- Offline Reader Download Button -->
+                <button onclick="downloadOfflineReader()"
+                        class="action-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold"
+                        title="تحميل القارئ للعمل دون إنترنت">
+                    <span>تحميل القارئ</span>
+                </button>
+
+                <!-- Index Modal Button -->
+                <button onclick="openModal('index-modal')" class="action-btn p-2 rounded-xl" title="فهرس الأسفار والإصحاحات">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h10"/></svg>
+                </button>
+
+                <!-- Search Modal Button -->
+                <button onclick="openModal('search-modal')" class="action-btn p-2 rounded-xl" title="البحث في الإصحاح الحالي">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+                </button>
+
+                <!-- Bookmarks Modal Button -->
+                <button onclick="openModal('bookmarks-modal')" class="action-btn p-2 rounded-xl relative" title="المفضلة والتمييزات">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                    <span id="bookmarks-badge" class="hidden absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-agape-gold"></span>
+                </button>
+
+                <!-- Presentation Mode Button -->
+                <button onclick="openPresentation(currentSelectedVerseIndex || 0)" class="action-btn p-2 rounded-xl" title="وضع العرض الكبير">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                </button>
+
+                <!-- Settings Modal Button -->
+                <button onclick="openModal('settings-modal')" class="action-btn p-2 rounded-xl" title="الإعدادات">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sticky Controls Row -->
+        <div class="w-full px-3 sm:px-6 py-2" style="background-color: var(--bg-surface);">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
+                <!-- Custom Translation Dropdown -->
+                <div class="relative" id="primary-custom-dropdown">
+                    <button type="button" onclick="toggleCustomDropdown('primary')"
+                            class="control-select rounded-xl px-3 py-1.5 text-xs font-bold flex items-center gap-2 min-w-[220px] max-w-[320px] justify-between cursor-pointer">
+                        <span id="primary-dropdown-label" class="truncate">ترجمة فانديك بالتشكيل (SVD)</span>
+                        <span id="primary-dropdown-badge" class="lang-badge badge-ar">عربي</span>
+                        <span class="text-[10px] opacity-65">▾</span>
+                    </button>
+                    <div id="primary-dropdown-panel"
+                         class="hidden custom-dropdown-panel absolute top-full mt-1.5 right-0 w-[330px] sm:w-[380px] max-h-[440px] rounded-2xl z-50 flex flex-col overflow-hidden">
+                        <div class="p-2.5 border-b" style="border-color: var(--border-color);">
+                            <input id="primary-dropdown-search" type="text"
+                                   oninput="filterCustomDropdown('primary', this.value)"
+                                   placeholder="ابحث عن ترجمة أو لغة..."
+                                   class="w-full px-3 py-1.5 rounded-xl text-xs outline-none border"
+                                   style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-primary);">
+                        </div>
+                        <div id="primary-dropdown-list" class="flex-1 overflow-y-auto p-2 space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Book Select -->
+                <select id="book-select" onchange="onBookSelectChange(this.value)"
+                        class="control-select rounded-xl px-2.5 py-1.5 text-xs font-bold outline-none cursor-pointer min-w-[145px]"
+                        title="اختر السفر"></select>
+
+                <!-- Chapter Select + Prev/Next -->
+                <div class="flex items-center gap-1">
+                    <button onclick="navigateChapter(-1)" class="action-btn px-2 py-1.5 rounded-xl text-xs font-bold" title="الإصحاح السابق">‹</button>
+                    <select id="chapter-select" onchange="onChapterSelectChange(this.value)"
+                            class="control-select rounded-xl px-2.5 py-1.5 text-xs font-bold outline-none cursor-pointer"
+                            title="اختر الإصحاح"></select>
+                    <button onclick="navigateChapter(1)" class="action-btn px-2 py-1.5 rounded-xl text-xs font-bold" title="الإصحاح التالي">›</button>
+                </div>
+
+                <!-- Verse Select -->
+                <select id="verse-select" onchange="onVerseSelectChange(this.value)"
+                        class="control-select rounded-xl px-2.5 py-1.5 text-xs font-bold outline-none cursor-pointer"
+                        title="اختر الآية">
+                    <option value="">الآية</option>
+                </select>
+
+                <!-- Font Size Quick Controls -->
+                <div class="flex items-center gap-1">
+                    <button onclick="setFontSize(state.fontSize - 2)" class="action-btn px-2 py-1.5 rounded-xl text-xs font-bold" title="تصغير الخط">A-</button>
+                    <button onclick="setFontSize(state.fontSize + 2)" class="action-btn px-2 py-1.5 rounded-xl text-xs font-bold" title="تكبير الخط">A+</button>
+                </div>
+
+                <span id="connection-status-pill" class="mr-auto text-[11px] font-bold px-2.5 py-1 rounded-full hidden sm:inline-block" style="background-color: var(--accent-soft); color: var(--accent);">
+                    Bolls + GetBible
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Reader (Centered Reading Column max-w-[750px] in single mode) -->
+    <main id="main-reader-container" class="flex-1 w-full max-w-[750px] mx-auto px-4 sm:px-8 py-6 sm:py-9 pb-36 transition-[max-width] duration-200">
+        <div class="text-center mb-6">
+            <span id="testament-badge" class="inline-block text-[11px] font-bold px-3 py-0.5 rounded-full mb-2 border"
+                  style="color: var(--accent-gold); border-color: var(--accent-gold);">العهد القديم</span>
+            <h2 id="chapter-heading" class="text-3xl sm:text-4xl font-bold font-amiri mb-1" style="color: var(--accent);">سفر التكوين</h2>
+            <p id="chapter-subheading" class="text-sm font-medium" style="color: var(--text-secondary);">الإصحاح 1</p>
+
+            <div id="quick-chapter-strip" class="mt-4 flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto pb-1.5 px-1"></div>
+            <div class="w-20 h-0.5 mx-auto mt-3 rounded-full opacity-50" style="background-color: var(--accent-gold);"></div>
+        </div>
+
+        <div id="reading-grid" class="grid grid-cols-1 gap-6">
+            <!-- Primary Column -->
+            <section id="primary-scroll-col" class="w-full">
+                <div id="primary-col-header" class="hidden mb-4 pb-2 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+                    <span class="font-bold text-sm" style="color: var(--accent);">الترجمة الأولى: <span id="primary-ver-label"></span></span>
+                </div>
+
+                <div id="primary-loading" class="hidden py-12 flex flex-col items-center justify-center gap-3">
+                    <div class="w-9 h-9 rounded-full border-4 border-t-transparent animate-spin" style="border-color: var(--accent); border-top-color: transparent;"></div>
+                    <p class="text-sm font-bold" style="color: var(--text-secondary);">جارٍ تحميل النص...</p>
+                </div>
+
+                <div id="primary-error" class="hidden my-4 p-6 rounded-2xl border text-center space-y-3" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+                    <p id="primary-error-msg" class="text-sm font-bold text-rose-500">تعذّر جلب نص الإصحاح الآن.</p>
+                    <button onclick="loadChapter(true)" class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">
+                        إعادة المحاولة
+                    </button>
+                </div>
+
+                <article id="verses-container" dir="rtl" class="font-reading-amiri select-text" style="font-size: 22px; line-height: 2.0;"></article>
+            </section>
+
+            <!-- Parallel / Split Column -->
+            <section id="compare-column" class="hidden w-full border-t md:border-t-0 md:border-r pt-6 md:pt-0 md:pr-6" style="border-color: var(--border-color);">
+                <div class="mb-4 pb-2 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
+                    <div class="relative" id="secondary-custom-dropdown">
+                        <button type="button" onclick="toggleCustomDropdown('secondary')"
+                                class="control-select rounded-xl px-3 py-1.5 text-xs font-bold flex items-center gap-2 min-w-[200px] max-w-[280px] justify-between cursor-pointer"
+                                style="border-color: var(--accent-gold);">
+                            <span id="secondary-dropdown-label" class="truncate">ترجمة المقارنة</span>
+                            <span id="secondary-dropdown-badge" class="lang-badge badge-en">EN</span>
+                            <span class="text-[10px] opacity-65">▾</span>
+                        </button>
+                        <div id="secondary-dropdown-panel"
+                             class="hidden custom-dropdown-panel absolute top-full mt-1.5 right-0 w-[310px] sm:w-[340px] max-h-[380px] rounded-2xl z-50 flex flex-col overflow-hidden">
+                            <div class="p-2.5 border-b" style="border-color: var(--border-color);">
+                                <input id="secondary-dropdown-search" type="text"
+                                       oninput="filterCustomDropdown('secondary', this.value)"
+                                       placeholder="ابحث عن ترجمة مقارنة..."
+                                       class="w-full px-3 py-1.5 rounded-xl text-xs outline-none border"
+                                       style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-primary);">
+                            </div>
+                            <div id="secondary-dropdown-list" class="flex-1 overflow-y-auto p-2 space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="secondary-loading" class="hidden py-10 flex flex-col items-center justify-center gap-2">
+                    <div class="w-8 h-8 rounded-full border-4 border-t-transparent animate-spin" style="border-color: var(--accent-gold); border-top-color: transparent;"></div>
+                    <p class="text-xs font-bold" style="color: var(--text-secondary);">جارٍ تحميل ترجمة المقارنة...</p>
+                </div>
+
+                <div id="secondary-error" class="hidden my-3 p-5 rounded-2xl border text-center space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+                    <p id="secondary-error-msg" class="text-xs font-bold text-rose-500">تعذّر تحميل ترجمة المقارنة.</p>
+                    <button onclick="loadChapter(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white" style="background-color: var(--accent-gold);">
+                        إعادة المحاولة
+                    </button>
+                </div>
+
+                <article id="compare-verses-container" dir="rtl" class="font-reading-amiri select-text" style="font-size: 22px; line-height: 2.0;"></article>
+            </section>
+        </div>
+
+        <!-- Dynamic WordPress Reflections Section below Chapter -->
+        <section id="chapter-reflections-section" class="mt-10 p-5 rounded-2xl surface-card space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base font-bold" style="color: var(--accent);">تأملات مرتبطة بالمقطع الحالي (WordPress)</h3>
+                    <p id="reflections-context-label" class="text-xs opacity-70">سفر التكوين — الإصحاح 1</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="fetchReflectionsFromWordPress(true)" class="action-btn px-3 py-1.5 rounded-xl text-xs font-bold">تحديث التأملات</button>
+                    <button onclick="openReflectionsModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">إعداد المصدر وفتح الكل</button>
+                </div>
+            </div>
+            <div id="inline-reflections-list" class="space-y-2.5 text-sm">
+                <p class="text-xs opacity-70">اضغط «تحديث التأملات» أو «إعداد المصدر وفتح الكل» لجلب التأملات من موقع WordPress الخاص بك.</p>
+            </div>
+        </section>
+
+        <!-- Chapter Footer Navigation -->
+        <div class="mt-8 pt-6 border-t flex items-center justify-between gap-4" style="border-color: var(--border-color);">
+            <button id="prev-chapter-btn" onclick="navigateChapter(-1)"
+                    class="action-btn flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl font-semibold text-sm">
+                <span>الإصحاح السابق</span>
+            </button>
+
+            <span id="chapter-progress-label" class="text-xs font-bold px-3.5 py-1.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">
+                إصحاح 1 من 50
+            </span>
+
+            <button id="next-chapter-btn" onclick="navigateChapter(1)"
+                    class="action-btn flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl font-semibold text-sm">
+                <span>الإصحاح التالي</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Floating Verse Action Bar -->
+    <div id="verse-action-bar" class="hidden-bar fixed bottom-5 left-1/2 z-40 w-[94%] max-w-md rounded-2xl shadow-xl border p-2.5 flex items-center justify-between gap-2"
+         style="background-color: var(--bg-surface); border-color: var(--border-color);">
+        <div class="flex items-center gap-2 px-2">
+            <span id="selected-verse-ref" class="text-xs font-bold" style="color: var(--accent);">التكوين 1: 1</span>
+            <div class="flex items-center gap-1.5 mr-1">
+                <button onclick="setHighlight('yellow')" class="w-6 h-6 rounded-full bg-yellow-300 border border-black/20 shadow-sm" title="تظليل أصفر"></button>
+                <button onclick="setHighlight('green')" class="w-6 h-6 rounded-full bg-green-300 border border-black/20 shadow-sm" title="تظليل أخضر"></button>
+                <button onclick="setHighlight(null)" class="w-6 h-6 rounded-full border flex items-center justify-center text-[10px] font-bold" style="border-color: var(--border-color);" title="إزالة التظليل">✕</button>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+            <button onclick="openReflectionsModal()" class="action-btn px-2.5 py-1.5 rounded-xl text-xs font-bold" title="تأملات الآية">تأمل</button>
+            <button onclick="toggleBookmark()" id="bookmark-action-btn" class="action-btn px-2.5 py-1.5 rounded-xl text-xs font-bold" title="المفضلة">★</button>
+            <button onclick="copySelectedVerse()" class="px-3.5 py-1.5 rounded-xl text-white text-xs font-bold" style="background-color: var(--accent);">نسخ الآية</button>
+            <button onclick="clearVerseSelection()" class="p-1.5 rounded-xl opacity-60 hover:opacity-100">✕</button>
+        </div>
     </div>
-  </header>
 
-  <section class="intro">
-    <span class="eyebrow">كَلِمَةُ اللهِ حَيَّةٌ وَفَعَّالَةٌ</span>
-    <h1>اقرأ كلمة الله</h1>
-    <p>تصفّح الأسفار، وانتقل بين الإصحاحات، وابحث عن كلمة أو آية.</p>
-  </section>
-
-  <section class="controls">
-
-    <div class="field">
-      <label for="bookSelect">السفر</label>
-      <select id="bookSelect"></select>
+    <!-- Reflections Modal (WordPress REST API) -->
+    <div id="reflections-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="surface-card w-full max-w-3xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+                <h3 class="text-lg font-bold" style="color: var(--accent);">التأملات الديناميكية (WordPress)</h3>
+                <button onclick="closeModal('reflections-modal')" class="p-1.5 rounded-lg hover:bg-black/10">✕</button>
+            </div>
+            <div class="p-4 border-b space-y-2" style="border-color: var(--border-color);">
+                <div class="flex flex-wrap items-center gap-2">
+                    <input id="wp-site-url-input" type="url" dir="ltr"
+                           placeholder="https://your-wordpress-site.com"
+                           class="flex-1 min-w-[220px] px-3 py-2 rounded-xl text-xs border outline-none"
+                           style="background-color: var(--bg-main); border-color: var(--border-color); color: var(--text-primary);">
+                    <button onclick="saveAndFetchWpReflections()" class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">
+                        حفظ وجلب التأملات
+                    </button>
+                </div>
+                <p id="wp-reflections-status" class="text-xs opacity-75">الموضع الحالي: التكوين — الإصحاح 1</p>
+            </div>
+            <div id="modal-reflections-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        </div>
     </div>
 
-    <div class="field">
-      <label for="chapterSelect">الإصحاح</label>
-      <select id="chapterSelect" disabled></select>
+    <!-- Index Modal -->
+    <div id="index-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="surface-card w-full max-w-3xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+                <h3 class="text-lg font-bold" style="color: var(--accent);">فهرس الأسفار والإصحاحات</h3>
+                <button onclick="closeModal('index-modal')" class="p-1.5 rounded-lg hover:bg-black/10">✕</button>
+            </div>
+            <div class="flex border-b text-sm font-bold" style="border-color: var(--border-color);">
+                <button id="tab-ot" onclick="switchTestamentTab('OT')" class="flex-1 py-3 border-b-2" style="border-color: var(--accent); color: var(--accent);">العهد القديم</button>
+                <button id="tab-nt" onclick="switchTestamentTab('NT')" class="flex-1 py-3 border-b-2 border-transparent opacity-60">العهد الجديد</button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="text-xs font-bold mb-2 opacity-60">الأسفار</h4>
+                    <div id="books-list" class="space-y-1.5"></div>
+                </div>
+                <div>
+                    <h4 id="chapters-list-title" class="text-xs font-bold mb-2 opacity-60">الإصحاحات</h4>
+                    <div id="chapters-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2"></div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="search-wrap">
-      <label for="searchInput">بحث في الكتاب المقدس</label>
-      <div class="search-line">
-        <input id="searchInput" type="search" placeholder="اكتب كلمة أو عبارة...">
-        <button id="searchBtn">بحث</button>
-      </div>
+    <!-- Search Modal -->
+    <div id="search-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-12 sm:pt-20">
+        <div class="surface-card w-full max-w-2xl max-h-[80vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="p-4 border-b flex items-center gap-3" style="border-color: var(--border-color);">
+                <input id="search-input" type="text"
+                       oninput="performLocalSearch(this.value)"
+                       placeholder="ابحث بكلمة أو عبارة في الإصحاح الحالي..."
+                       class="flex-1 bg-transparent outline-none text-base font-medium">
+                <button onclick="closeModal('search-modal')" class="p-1.5 rounded-lg hover:bg-black/10">✕</button>
+            </div>
+            <div id="search-stats" class="px-4 py-2 text-xs border-b opacity-70" style="border-color: var(--border-color);">اكتب كلمة للبحث في الإصحاح الحالي...</div>
+            <div id="search-results" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+        </div>
     </div>
 
-  </section>
-
-  <div id="status" class="status" aria-live="polite">
-    جارٍ تحميل قائمة الأسفار...
-  </div>
-
-  <main id="reading" class="reading">
-    <div class="welcome">
-      <div class="welcome-cross">✝</div>
-      <h2>مرحباً بك في قارئ الكتاب المقدس</h2>
-      <p>اختر السفر والإصحاح للبدء في القراءة.</p>
+    <!-- Bookmarks Modal -->
+    <div id="bookmarks-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="surface-card w-full max-w-2xl max-h-[82vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+                <h3 class="text-lg font-bold" style="color: var(--accent);">المفضلة والتمييزات</h3>
+                <button onclick="closeModal('bookmarks-modal')" class="p-1.5 rounded-lg hover:bg-black/10">✕</button>
+            </div>
+            <div id="saved-list-container" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+        </div>
     </div>
-  </main>
 
-  <nav class="chapter-nav">
-    <button id="prevBtn" class="outline-btn" disabled>
-      الإصحاح السابق ←
-    </button>
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="surface-card w-full max-w-md max-h-[88vh] overflow-y-auto rounded-2xl shadow-2xl">
+            <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+                <h3 class="text-lg font-bold" style="color: var(--accent);">الإعدادات والخطوط</h3>
+                <button onclick="closeModal('settings-modal')" class="p-1.5 rounded-lg hover:bg-black/10">✕</button>
+            </div>
+            <div class="p-5 space-y-5">
+                <div>
+                    <label class="block text-xs font-bold opacity-70 mb-2">أوضاع الإضاءة</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setTheme('light')" class="py-2 rounded-xl border text-xs font-bold bg-white text-slate-800">نهاري</button>
+                        <button onclick="setTheme('sepia')" class="py-2 rounded-xl border text-xs font-bold bg-[#f6f1e6] text-[#3b2f24]">سيبيا دافئ</button>
+                        <button onclick="setTheme('dark')" class="py-2 rounded-xl border text-xs font-bold bg-slate-900 text-slate-100">ليلي</button>
+                    </div>
+                </div>
 
-    <span id="chapterLabel">—</span>
+                <div>
+                    <label class="block text-xs font-bold opacity-70 mb-2">الخط (Amiri • Gentium Plus • Inter)</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <button onclick="setFontFamily('amiri')" class="action-btn py-2 rounded-xl font-amiri text-sm font-bold">Amiri</button>
+                        <button onclick="setFontFamily('gentium')" class="action-btn py-2 rounded-xl font-gentium text-sm font-bold">Gentium Plus</button>
+                        <button onclick="setFontFamily('inter')" class="action-btn py-2 rounded-xl font-inter text-xs font-bold">Inter</button>
+                        <button onclick="setFontFamily('scheherazade')" class="action-btn py-2 rounded-xl font-scheherazade text-sm font-bold">Scheherazade</button>
+                        <button onclick="setFontFamily('merriweather')" class="action-btn py-2 rounded-xl font-merriweather text-xs font-bold">Merriweather</button>
+                    </div>
+                </div>
 
-    <button id="nextBtn" class="primary-btn" disabled>
-      → الإصحاح التالي
-    </button>
-  </nav>
+                <div>
+                    <div class="flex justify-between text-xs font-bold opacity-70 mb-1.5">
+                        <span>حجم الخط</span>
+                        <span id="font-size-value">22px</span>
+                    </div>
+                    <input id="font-size-slider" type="range" min="16" max="38" value="22" oninput="setFontSize(this.value)" class="w-full cursor-pointer">
+                </div>
 
-  <footer>
-    نص فاندايك العربي · مصدر النص: eBible.org / Bible-data ·
-    <a href="https://ebible.org/bible/details.php?id=arb-vd" target="_blank" rel="noopener">
-      معلومات الترجمة
-    </a>
-  </footer>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold">إظهار التشكيل</span>
+                    <button id="tashkeel-toggle" onclick="toggleTashkeel()" class="action-btn px-3 py-1.5 rounded-xl text-xs font-bold">
+                        <span id="tashkeel-status-label">مفعل</span>
+                    </button>
+                </div>
 
-</div>
-
-<section id="versePresentation" class="verse-presentation" hidden aria-label="عرض الآيات">
-  <button id="slidesClose" class="slides-close" type="button" aria-label="إغلاق العرض">×</button>
-
-  <div id="slidesStage" class="slides-stage">
-    <div class="slides-content">
-      <div id="slideReference" class="slide-reference"></div>
-      <div id="slideVerse" class="slide-verse" aria-live="polite"></div>
-      <button id="slideCounter" class="slide-counter" type="button"
-        aria-label="اختيار الآيات" title="اضغط لاختيار الآيات">الآية 1 من 33</button>
+                <div class="pt-3 border-t space-y-2" style="border-color: var(--border-color);">
+                    <button onclick="downloadOfflineReader()" class="w-full py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent);">
+                        تحميل القارئ للعمل دون إنترنت (HTML)
+                    </button>
+                    <button onclick="clearBibleCache()" class="action-btn w-full py-2.5 rounded-xl text-xs font-bold">
+                        مسح الأصحاحات المخزّنة مؤقتاً
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="slides-controls">
-      <button id="slidePrev" type="button">السابق</button>
-      <button id="slideNext" type="button">التالي</button>
+
+    <!-- Presentation Mode -->
+    <div id="presentation-overlay" class="hidden fixed inset-0 z-[100] pres-theme-midnight flex flex-col justify-between p-4 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <span id="pres-ref" class="font-bold text-sm">سفر التكوين — الإصحاح 1: 1</span>
+            <div class="flex items-center gap-2">
+                <button onclick="changePresFontSize(-4)" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold">A-</button>
+                <button onclick="changePresFontSize(4)" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold">A+</button>
+                <button onclick="closePresentation()" class="px-3 py-1 rounded-lg bg-rose-500/30 text-xs font-bold">إغلاق</button>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center max-w-5xl mx-auto text-center px-3 overflow-y-auto">
+            <p id="pres-text" class="font-amiri leading-[1.9]" style="font-size: 46px;"></p>
+            <div class="w-24 h-0.5 bg-agape-gold/70 mt-8 rounded-full"></div>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 space-y-2">
+            <div id="pres-verse-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <select id="pres-book-select" onchange="onPresBookChange(this.value)" class="pres-select"></select>
+                    <select id="pres-chapter-select" onchange="onPresChapterChange(this.value)" class="pres-select"></select>
+                    <select id="pres-verse-select" onchange="onPresVerseChange(this.value)" class="pres-select"></select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="pres-prev-btn" onclick="stepPresentation(-1)" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold disabled:opacity-35">السابقة</button>
+                    <span id="pres-counter" class="text-xs font-mono">1 / 1</span>
+                    <button id="pres-next-btn" onclick="stepPresentation(1)" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold disabled:opacity-35">التالية</button>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="slides-hint">اضغط على رقم الآية لاختيار آيات أخرى · استخدم ← و→ للتنقل · Esc للخروج</div>
-  </div>
 
-  <div id="slidesPicker" class="slides-picker" hidden>
-    <div class="slides-picker-header">
-      <div>
-        <h2>اختيار آيات الإصحاح</h2>
-        <p id="slidesPickerReference">اختر الآيات التي تريد عرضها.</p>
-      </div>
-      <button id="slidesPickerClose" class="slides-picker-close" type="button">العودة للعرض</button>
-    </div>
-    <div class="slides-picker-status">
-      <span id="slidesSelectedCount" aria-live="polite">اختر الآيات بالنقر على أرقامها</span>
-    </div>
-    <div id="slidesVerseList" class="slides-verse-grid"></div>
-    <div class="slides-picker-footer">
-      <button id="slidesApply" class="slides-start" type="button">اعرض الآيات المحددة</button>
-      <button id="slidesCancel" class="slides-cancel" type="button">إلغاء</button>
-    </div>
-  </div>
-</section>
+    <!-- Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-full text-xs font-bold text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" style="background-color: var(--accent);"></div>
 
-<div id="installDialog" class="install-dialog" hidden>
-  <section class="install-card" role="dialog" aria-modal="true" aria-labelledby="installDialogTitle">
-    <button id="closeInstallDialog" class="install-close" type="button" aria-label="إغلاق">×</button>
-    <div class="install-symbol">✦</div>
-    <h2 id="installDialogTitle">تثبيت East Agape</h2>
-    <p id="installInstructions">يمكنك إضافة التطبيق إلى الشاشة الرئيسية من قائمة المتصفح.</p>
-  </section>
-</div>
+    <script>
+        const BOLLS_BASE = "https://bolls.life";
+        const BOLLS_LANGUAGES_URL = "https://bolls.life/static/bolls/app/views/languages.json";
+        const GETBIBLE_V2_BASE = "https://api.getbible.net/v2";
+        const JESUIT_LOCAL_JSON = "./jesuit_perfect.json";
+        const CACHE_PREFIX = "agape_v10_";
 
-<script src="app.js"></script>
-<script src="pwa-install.js"></script>
-<script src="presentation.js?v=8"></script>
+        const NT_ONLY_CODES = new Set(["TR", "SBLGNT", "WHNU", "NA28", "NESTLE", "THGNT", "RP"]);
 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
-      .then(registration => registration.update())
-      .catch(error => console.error("Offline registration failed:", error));
-  });
-}
-</script>
+        const CORE_66_BOOKS = [
+            { num: 1,  slug: "genesis",        ar: "التكوين",          en: "Genesis",          chaptersCount: 50,  t: "OT" },
+            { num: 2,  slug: "exodus",         ar: "الخروج",           en: "Exodus",           chaptersCount: 40,  t: "OT" },
+            { num: 3,  slug: "leviticus",      ar: "اللاويين",         en: "Leviticus",        chaptersCount: 27,  t: "OT" },
+            { num: 4,  slug: "numbers",        ar: "العدد",            en: "Numbers",          chaptersCount: 36,  t: "OT" },
+            { num: 5,  slug: "deuteronomy",    ar: "التثنية",          en: "Deuteronomy",      chaptersCount: 34,  t: "OT" },
+            { num: 6,  slug: "joshua",         ar: "يشوع",            en: "Joshua",           chaptersCount: 24,  t: "OT" },
+            { num: 7,  slug: "judges",         ar: "القضاة",           en: "Judges",           chaptersCount: 21,  t: "OT" },
+            { num: 8,  slug: "ruth",           ar: "راعوث",           en: "Ruth",             chaptersCount: 4,   t: "OT" },
+            { num: 9,  slug: "1samuel",        ar: "صموئيل الأول",     en: "1 Samuel",         chaptersCount: 31,  t: "OT" },
+            { num: 10, slug: "2samuel",        ar: "صموئيل الثاني",    en: "2 Samuel",         chaptersCount: 24,  t: "OT" },
+            { num: 11, slug: "1kings",         ar: "الملوك الأول",      en: "1 Kings",          chaptersCount: 22,  t: "OT" },
+            { num: 12, slug: "2kings",         ar: "الملوك الثاني",     en: "2 Kings",          chaptersCount: 25,  t: "OT" },
+            { num: 13, slug: "1chronicles",    ar: "أخبار الأيام الأول", en: "1 Chronicles",     chaptersCount: 29,  t: "OT" },
+            { num: 14, slug: "2chronicles",    ar: "أخبار الأيام الثاني",en: "2 Chronicles",     chaptersCount: 36,  t: "OT" },
+            { num: 15, slug: "ezra",           ar: "عزرا",             en: "Ezra",             chaptersCount: 10,  t: "OT" },
+            { num: 16, slug: "nehemiah",       ar: "نحميا",            en: "Nehemiah",         chaptersCount: 13,  t: "OT" },
+            { num: 17, slug: "esther",         ar: "أستير",           en: "Esther",           chaptersCount: 10,  t: "OT" },
+            { num: 18, slug: "job",            ar: "أيوب",             en: "Job",              chaptersCount: 42,  t: "OT" },
+            { num: 19, slug: "psalms",         ar: "المزامير",         en: "Psalms",           chaptersCount: 150, t: "OT" },
+            { num: 20, slug: "proverbs",       ar: "الأمثال",          en: "Proverbs",         chaptersCount: 31,  t: "OT" },
+            { num: 21, slug: "ecclesiastes",   ar: "الجامعة",          en: "Ecclesiastes",     chaptersCount: 12,  t: "OT" },
+            { num: 22, slug: "songofsolomon",  ar: "نشيد الأنشاد",     en: "Song of Solomon",  chaptersCount: 8,   t: "OT" },
+            { num: 23, slug: "isaiah",         ar: "إشعياء",           en: "Isaiah",           chaptersCount: 66,  t: "OT" },
+            { num: 24, slug: "jeremiah",       ar: "إرميا",            en: "Jeremiah",         chaptersCount: 52,  t: "OT" },
+            { num: 25, slug: "lamentations",   ar: "مراثي إرميا",      en: "Lamentations",     chaptersCount: 5,   t: "OT" },
+            { num: 26, slug: "ezekiel",        ar: "حزقيال",           en: "Ezekiel",          chaptersCount: 48,  t: "OT" },
+            { num: 27, slug: "daniel",         ar: "دانيال",           en: "Daniel",           chaptersCount: 12,  t: "OT" },
+            { num: 28, slug: "hosea",          ar: "هوشع",             en: "Hosea",            chaptersCount: 14,  t: "OT" },
+            { num: 29, slug: "joel",           ar: "يوئيل",            en: "Joel",             chaptersCount: 3,   t: "OT" },
+            { num: 30, slug: "amos",           ar: "عاموس",            en: "Amos",             chaptersCount: 9,   t: "OT" },
+            { num: 31, slug: "obadiah",        ar: "عوبديا",           en: "Obadiah",          chaptersCount: 1,   t: "OT" },
+            { num: 32, slug: "jonah",          ar: "يونان",            en: "Jonah",            chaptersCount: 4,   t: "OT" },
+            { num: 33, slug: "micah",          ar: "ميخا",             en: "Micah",            chaptersCount: 7,   t: "OT" },
+            { num: 34, slug: "nahum",          ar: "ناحوم",            en: "Nahum",            chaptersCount: 3,   t: "OT" },
+            { num: 35, slug: "habakkuk",       ar: "حبقوق",            en: "Habakkuk",         chaptersCount: 3,   t: "OT" },
+            { num: 36, slug: "zephaniah",      ar: "صفنيا",            en: "Zephaniah",        chaptersCount: 3,   t: "OT" },
+            { num: 37, slug: "haggai",         ar: "حجي",              en: "Haggai",           chaptersCount: 2,   t: "OT" },
+            { num: 38, slug: "zechariah",      ar: "زكريا",            en: "Zechariah",        chaptersCount: 14,  t: "OT" },
+            { num: 39, slug: "malachi",        ar: "ملاخي",            en: "Malachi",          chaptersCount: 4,   t: "OT" },
+            { num: 40, slug: "matthew",        ar: "متى",              en: "Matthew",          chaptersCount: 28,  t: "NT" },
+            { num: 41, slug: "mark",           ar: "مرقس",             en: "Mark",             chaptersCount: 16,  t: "NT" },
+            { num: 42, slug: "luke",           ar: "لوقا",             en: "Luke",             chaptersCount: 24,  t: "NT" },
+            { num: 43, slug: "john",           ar: "يوحنا",            en: "John",             chaptersCount: 21,  t: "NT" },
+            { num: 44, slug: "acts",           ar: "أعمال الرسل",      en: "Acts",             chaptersCount: 28,  t: "NT" },
+            { num: 45, slug: "romans",         ar: "رومية",            en: "Romans",           chaptersCount: 16,  t: "NT" },
+            { num: 46, slug: "1corinthians",   ar: "كورنثوس الأولى",    en: "1 Corinthians",    chaptersCount: 16,  t: "NT" },
+            { num: 47, slug: "2corinthians",   ar: "كورنثوس الثانية",   en: "2 Corinthians",    chaptersCount: 13,  t: "NT" },
+            { num: 48, slug: "galatians",      ar: "غلاطية",           en: "Galatians",        chaptersCount: 6,   t: "NT" },
+            { num: 49, slug: "ephesians",      ar: "أفسس",             en: "Ephesians",        chaptersCount: 6,   t: "NT" },
+            { num: 50, slug: "philippians",    ar: "فيلبي",            en: "Philippians",      chaptersCount: 4,   t: "NT" },
+            { num: 51, slug: "colossians",     ar: "كولوسي",           en: "Colossians",       chaptersCount: 4,   t: "NT" },
+            { num: 52, slug: "1thessalonians", ar: "تسالونيكي الأولى",   en: "1 Thessalonians",  chaptersCount: 5,   t: "NT" },
+            { num: 53, slug: "2thessalonians", ar: "تسالونيكي الثانية",  en: "2 Thessalonians",  chaptersCount: 3,   t: "NT" },
+            { num: 54, slug: "1timothy",       ar: "تيموثاوس الأولى",   en: "1 Timothy",        chaptersCount: 6,   t: "NT" },
+            { num: 55, slug: "2timothy",       ar: "تيموثاوس الثانية",  en: "2 Timothy",        chaptersCount: 4,   t: "NT" },
+            { num: 56, slug: "titus",          ar: "تيطس",             en: "Titus",            chaptersCount: 3,   t: "NT" },
+            { num: 57, slug: "philemon",       ar: "فليمون",           en: "Philemon",         chaptersCount: 1,   t: "NT" },
+            { num: 58, slug: "hebrews",        ar: "العبرانيين",       en: "Hebrews",          chaptersCount: 13,  t: "NT" },
+            { num: 59, slug: "james",          ar: "يعقوب",            en: "James",            chaptersCount: 5,   t: "NT" },
+            { num: 60, slug: "1peter",         ar: "بطرس الأولى",      en: "1 Peter",          chaptersCount: 5,   t: "NT" },
+            { num: 61, slug: "2peter",         ar: "بطرس الثانية",     en: "2 Peter",          chaptersCount: 3,   t: "NT" },
+            { num: 62, slug: "1john",          ar: "يوحنا الأولى",      en: "1 John",           chaptersCount: 5,   t: "NT" },
+            { num: 63, slug: "2john",          ar: "يوحنا الثانية",     en: "2 John",           chaptersCount: 1,   t: "NT" },
+            { num: 64, slug: "3john",          ar: "يوحنا الثالثة",    en: "3 John",           chaptersCount: 1,   t: "NT" },
+            { num: 65, slug: "jude",           ar: "يهوذا",            en: "Jude",             chaptersCount: 1,   t: "NT" },
+            { num: 66, slug: "revelation",     ar: "الرؤيا",            en: "Revelation",       chaptersCount: 22,  t: "NT" }
+        ];
 
+        const DEUTEROCANON_BOOKS = [
+            { num: 67, slug: "tobit",       ar: "طوبيا",             en: "Tobit",        chaptersCount: 14, t: "OT", deutero: true },
+            { num: 68, slug: "judith",      ar: "يهوديت",            en: "Judith",       chaptersCount: 16, t: "OT", deutero: true },
+            { num: 69, slug: "1maccabees",  ar: "المكابيين الأول",    en: "1 Maccabees",  chaptersCount: 16, t: "OT", deutero: true },
+            { num: 70, slug: "2maccabees",  ar: "المكابيين الثاني",   en: "2 Maccabees",  chaptersCount: 15, t: "OT", deutero: true },
+            { num: 71, slug: "wisdom",      ar: "الحكمة",            en: "Wisdom",       chaptersCount: 19, t: "OT", deutero: true },
+            { num: 72, slug: "sirach",      ar: "يشوع بن سيراخ",      en: "Sirach",       chaptersCount: 51, t: "OT", deutero: true },
+            { num: 73, slug: "baruch",      ar: "باروخ",             en: "Baruch",       chaptersCount: 6,  t: "OT", deutero: true }
+        ];
+
+        const ARABIC_CORE_VERSIONS = [
+            { code: "SVD",         label: "ترجمة فانديك بالتشكيل (SVD)",            dir: "rtl", badge: { cls: "badge-ar", text: "عربي" } },
+            { code: "JESUIT_1881", label: "الترجمة اليسوعية (1881 - كاملة 73 سفراً)", dir: "rtl", badge: { cls: "badge-ar", text: "عربي" } }
+        ];
+
+        const FALLBACK_GROUPS = [
+            {
+                key: "Arabic",
+                label: "العربية",
+                tier: "core",
+                dir: "rtl",
+                versions: ARABIC_CORE_VERSIONS
+            },
+            {
+                key: "Greek",
+                label: "اليونانية",
+                tier: "core",
+                dir: "ltr",
+                versions: [
+                    { code: "TR",     label: "Textus Receptus (TR)", dir: "ltr", badge: { cls: "badge-el", text: "يوناني" } },
+                    { code: "SBLGNT", label: "SBL Greek NT (SBLGNT)", dir: "ltr", badge: { cls: "badge-el", text: "يوناني" } },
+                    { code: "LXX",    label: "Septuagint (LXX)", dir: "ltr", badge: { cls: "badge-el", text: "يوناني" } }
+                ]
+            },
+            {
+                key: "English",
+                label: "الإنجليزية",
+                tier: "core",
+                dir: "ltr",
+                versions: [
+                    { code: "ESV",  label: "ESV",  dir: "ltr", badge: { cls: "badge-en", text: "EN" } },
+                    { code: "NKJV", label: "NKJV", dir: "ltr", badge: { cls: "badge-en", text: "EN" } },
+                    { code: "KJV",  label: "KJV",  dir: "ltr", badge: { cls: "badge-en", text: "EN" } },
+                    { code: "NASB", label: "NASB", dir: "ltr", badge: { cls: "badge-en", text: "EN" } },
+                    { code: "NLT",  label: "NLT",  dir: "ltr", badge: { cls: "badge-en", text: "EN" } },
+                    { code: "WEB",  label: "WEB",  dir: "ltr", badge: { cls: "badge-en", text: "EN" } }
+                ]
+            }
+        ];
+
+        let orderedGroups = JSON.parse(JSON.stringify(FALLBACK_GROUPS));
+        let activeTranslation = localStorage.getItem("agape_v10_ver") || "SVD";
+        let activeSecondaryTranslation = localStorage.getItem("agape_v10_sec_ver") || "ESV";
+        let wpSiteUrl = localStorage.getItem("agape_v10_wp_url") || "";
+        let jesuitDataCache = null;
+
+        function buildBooksList(includeDeutero) {
+            const rawList = includeDeutero ? [...CORE_66_BOOKS, ...DEUTEROCANON_BOOKS] : [...CORE_66_BOOKS];
+            return rawList.map(b => ({
+                ...b,
+                fullTitle: [40, 41, 42, 43].includes(b.num) ? `إنجيل ${b.ar}` : `سفر ${b.ar}`,
+                chapters: Array.from({ length: b.chaptersCount }, (_, i) => ({ chapter: i + 1, verses: null }))
+            }));
+        }
+
+        let books = buildBooksList(activeTranslation === "JESUIT_1881");
+
+        let currentBook = 1;
+        let currentChapter = 1;
+
+        let isCompareMode = false;
+        let currentChapterVerses = [];
+        let currentSelectedVerseIndex = null;
+        let indexSelectedTestament = "OT";
+        let indexSelectedBookIdx = 0;
+        let presVerseIndex = 0;
+        let presFontSize = 46;
+        let renderSeq = 0;
+        let isSyncingScroll = false;
+
+        let state = {
+            bookIndex: 0,
+            chapterIndex: 0,
+            theme: localStorage.getItem("agape_theme") || "sepia",
+            fontFamily: localStorage.getItem("agape_font") || "amiri",
+            fontSize: parseInt(localStorage.getItem("agape_font_size") || "22", 10),
+            showTashkeel: localStorage.getItem("agape_tashkeel") !== "false",
+            bookmarks: JSON.parse(localStorage.getItem("agape_bookmarks") || "[]"),
+            highlights: JSON.parse(localStorage.getItem("agape_highlights") || "{}")
+        };
+
+        function syncIndicesFromCurrentBookChapter() {
+            const bIdx = books.findIndex(b => b.num === currentBook);
+            state.bookIndex = bIdx >= 0 ? bIdx : 0;
+            const maxChap = books[state.bookIndex]?.chapters.length || 1;
+            const safeChap = Math.min(Math.max(1, parseInt(currentChapter, 10) || 1), maxChap);
+            currentChapter = safeChap;
+            state.chapterIndex = safeChap - 1;
+            currentBook = books[state.bookIndex].num;
+        }
+
+        function getBadgeInfo(langName, code) {
+            const l = String(langName || "").toLowerCase();
+            const c = String(code || "").toUpperCase();
+            if (l.includes("arabic") || ["SVD", "JESUIT_1881", "NAV", "ARVANDYKE"].includes(c)) {
+                return { cls: "badge-ar", text: "عربي" };
+            }
+            if (l.includes("greek") || ["TR", "SBLGNT", "LXX", "WHNU"].includes(c)) {
+                return { cls: "badge-el", text: "يوناني" };
+            }
+            if (l.includes("english") || ["ESV", "KJV", "NKJV", "NASB", "NLT", "WEB"].includes(c)) {
+                return { cls: "badge-en", text: "EN" };
+            }
+            if (l.includes("hebrew") || c === "WLC") {
+                return { cls: "badge-he", text: "عبري" };
+            }
+            return { cls: "badge-other", text: langName ? String(langName).slice(0, 8) : c };
+        }
+
+        function detectDir(langName, code) {
+            const l = String(langName || "").toLowerCase();
+            const c = String(code || "").toUpperCase();
+            if (l.includes("arabic") || l.includes("hebrew") || l.includes("persian") || l.includes("urdu")) return "rtl";
+            if (["SVD", "JESUIT_1881", "NAV", "ARVANDYKE", "WLC"].includes(c)) return "rtl";
+            return "ltr";
+        }
+
+        function isNtOnlyTranslation(code) {
+            return NT_ONLY_CODES.has(String(code || "").toUpperCase());
+        }
+
+        function cleanVerseHtml(raw) {
+            if (!raw) return "";
+            const div = document.createElement("div");
+            div.innerHTML = String(raw).replace(/<br\s*\/?>/gi, " ");
+            div.querySelectorAll("sup, .footnote, .crossref").forEach(el => el.remove());
+            return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+        }
+
+        function stripTashkeel(text) {
+            return (text || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "");
+        }
+
+        function readCache(key) {
+            try {
+                const raw = localStorage.getItem(CACHE_PREFIX + key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) { return null; }
+        }
+
+        function writeCache(key, value) {
+            try {
+                localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(value));
+            } catch (_) {}
+        }
+
+        function clearBibleCache() {
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith(CACHE_PREFIX)) keys.push(k);
+            }
+            keys.forEach(k => localStorage.removeItem(k));
+            jesuitDataCache = null;
+            showToast("تم مسح الأصحاحات المخزّنة مؤقتاً");
+            loadChapter(true);
+        }
+
+        async function fetchJsonSafe(url, timeoutMs = 8500) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal: ctrl.signal });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return await res.json();
+            } finally { clearTimeout(timer); }
+        }
+
+        function getTranslationMeta(code) {
+            for (const grp of orderedGroups) {
+                const found = (grp.versions || []).find(v => v.code === code);
+                if (found) {
+                    const badge = found.badge || getBadgeInfo(grp.key || grp.label, found.code);
+                    return { ...found, groupLabel: grp.label, dir: found.dir || grp.dir || "ltr", badge };
+                }
+            }
+            return {
+                code: String(code || "SVD"),
+                label: String(code || "SVD"),
+                groupLabel: "",
+                dir: detectDir("", code),
+                badge: getBadgeInfo("", code)
+            };
+        }
+
+        function applyDirection(containerId, code) {
+            const meta = getTranslationMeta(code);
+            const dir = meta.dir === "rtl" ? "rtl" : "ltr";
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            el.setAttribute("dir", dir);
+            el.style.textAlign = dir === "rtl" ? "right" : "left";
+        }
+
+        async function loadLiveTranslationsFromBolls() {
+            const cacheKey = "bolls_languages_v1";
+            let rawList = readCache(cacheKey);
+
+            if (!Array.isArray(rawList) || rawList.length === 0) {
+                try {
+                    const fetched = await fetchJsonSafe(BOLLS_LANGUAGES_URL, 7500);
+                    if (Array.isArray(fetched) && fetched.length > 0) {
+                        rawList = fetched;
+                        writeCache(cacheKey, fetched);
+                    }
+                } catch (_) {}
+            }
+
+            const existingArabicCodes = new Set(ARABIC_CORE_VERSIONS.map(v => v.code.toUpperCase()));
+            const mergedArabicVersions = [...ARABIC_CORE_VERSIONS];
+            const priorityMap = new Map();
+            const otherGroups = [];
+
+            if (Array.isArray(rawList) && rawList.length > 0) {
+                rawList.forEach(item => {
+                    const lang = String(item.language || "").trim();
+                    if (!lang) return;
+                    const versions = (item.translations || [])
+                        .filter(t => t && t.short_name)
+                        .map(t => {
+                            const code = String(t.short_name).trim();
+                            const fullName = String(t.full_name || code).trim();
+                            return {
+                                code,
+                                label: `${fullName} (${code})`,
+                                dir: detectDir(lang, code),
+                                badge: getBadgeInfo(lang, code)
+                            };
+                        });
+                    if (versions.length === 0) return;
+
+                    if (lang === "Arabic") {
+                        versions.forEach(v => {
+                            if (!existingArabicCodes.has(v.code.toUpperCase())) {
+                                existingArabicCodes.add(v.code.toUpperCase());
+                                mergedArabicVersions.push(v);
+                            }
+                        });
+                    } else if (["Greek", "English"].includes(lang)) {
+                        priorityMap.set(lang, {
+                            key: lang,
+                            label: lang === "Greek" ? "اليونانية" : "الإنجليزية",
+                            tier: "core",
+                            dir: versions[0].dir,
+                            versions
+                        });
+                    } else {
+                        otherGroups.push({
+                            key: lang,
+                            label: lang,
+                            tier: "other",
+                            dir: versions[0].dir,
+                            versions
+                        });
+                    }
+                });
+            }
+
+            const arabicGroup = {
+                key: "Arabic",
+                label: "العربية",
+                tier: "core",
+                dir: "rtl",
+                versions: mergedArabicVersions
+            };
+
+            const topGroups = [
+                arabicGroup,
+                priorityMap.get("Greek"),
+                priorityMap.get("English")
+            ].filter(Boolean);
+
+            if (topGroups.length === 1) {
+                topGroups.push(...FALLBACK_GROUPS.slice(1));
+            }
+
+            otherGroups.sort((a, b) => a.label.localeCompare(b.label));
+            orderedGroups = [...topGroups, ...otherGroups];
+
+            if (!activeTranslation) activeTranslation = "SVD";
+
+            updateCustomDropdownTriggers();
+            renderCustomDropdownList("primary", "");
+            renderCustomDropdownList("secondary", "");
+        }
+
+        function updateCustomDropdownTriggers() {
+            const priMeta = getTranslationMeta(activeTranslation);
+            const priLbl = document.getElementById("primary-dropdown-label");
+            const priBadge = document.getElementById("primary-dropdown-badge");
+            if (priLbl) priLbl.textContent = priMeta.label;
+            if (priBadge) {
+                priBadge.className = `lang-badge ${priMeta.badge.cls}`;
+                priBadge.textContent = priMeta.badge.text;
+            }
+
+            const secMeta = getTranslationMeta(activeSecondaryTranslation);
+            const secLbl = document.getElementById("secondary-dropdown-label");
+            const secBadge = document.getElementById("secondary-dropdown-badge");
+            if (secLbl) secLbl.textContent = secMeta.label;
+            if (secBadge) {
+                secBadge.className = `lang-badge ${secMeta.badge.cls}`;
+                secBadge.textContent = secMeta.badge.text;
+            }
+        }
+
+        function toggleCustomDropdown(which) {
+            const other = which === "primary" ? "secondary" : "primary";
+            document.getElementById(`${other}-dropdown-panel`)?.classList.add("hidden");
+
+            const panel = document.getElementById(`${which}-dropdown-panel`);
+            const wasHidden = panel.classList.contains("hidden");
+            panel.classList.toggle("hidden");
+
+            if (wasHidden) {
+                const searchInput = document.getElementById(`${which}-dropdown-search`);
+                if (searchInput) {
+                    searchInput.value = "";
+                    setTimeout(() => searchInput.focus(), 40);
+                }
+                renderCustomDropdownList(which, "");
+            }
+        }
+
+        function filterCustomDropdown(which, query) {
+            renderCustomDropdownList(which, query);
+        }
+
+        function renderCustomDropdownList(which, rawQuery) {
+            const listEl = document.getElementById(`${which}-dropdown-list`);
+            if (!listEl) return;
+            const q = String(rawQuery || "").trim().toLowerCase();
+            const currentCode = which === "primary" ? activeTranslation : activeSecondaryTranslation;
+
+            listEl.innerHTML = "";
+
+            const coreGroups = orderedGroups.filter(g => g.tier === "core");
+            const otherGroups = orderedGroups.filter(g => g.tier !== "core");
+
+            const appendSection = (sectionTitle, groups) => {
+                const matchingItems = [];
+                groups.forEach(grp => {
+                    (grp.versions || []).forEach(v => {
+                        const hay = `${v.label} ${v.code} ${grp.label}`.toLowerCase();
+                        if (!q || hay.includes(q)) {
+                            matchingItems.push({ grp, v });
+                        }
+                    });
+                });
+
+                if (matchingItems.length === 0) return;
+
+                const secHeader = document.createElement("div");
+                secHeader.className = "px-2.5 py-1 text-[11px] font-bold opacity-65 sticky top-0";
+                secHeader.style.backgroundColor = "var(--bg-surface)";
+                secHeader.textContent = sectionTitle;
+                listEl.appendChild(secHeader);
+
+                matchingItems.forEach(({ grp, v }) => {
+                    const badge = v.badge || getBadgeInfo(grp.key || grp.label, v.code);
+                    const isSelected = v.code === currentCode;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `custom-dropdown-item w-full text-right px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition ${isSelected ? "font-bold" : ""}`;
+                    if (isSelected) {
+                        btn.style.backgroundColor = "var(--accent-soft)";
+                        btn.style.color = "var(--accent)";
+                    }
+                    btn.innerHTML = `
+                        <span class="truncate">${v.label}</span>
+                        <span class="lang-badge ${badge.cls}">${badge.text}</span>
+                    `;
+                    btn.onclick = () => {
+                        document.getElementById(`${which}-dropdown-panel`).classList.add("hidden");
+                        if (which === "primary") onPrimaryTranslationChange(v.code);
+                        else onSecondaryTranslationChange(v.code);
+                    };
+                    listEl.appendChild(btn);
+                });
+            };
+
+            appendSection("اللغات الأساسية (العربية • اليونانية • الإنجليزية)", coreGroups);
+            appendSection("باقي اللغات المتاحة", otherGroups);
+
+            if (listEl.children.length === 0) {
+                listEl.innerHTML = '<div class="py-6 text-center text-xs opacity-60">لا توجد ترجمات مطابقة للبحث.</div>';
+            }
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest("#primary-custom-dropdown")) {
+                document.getElementById("primary-dropdown-panel")?.classList.add("hidden");
+            }
+            if (!e.target.closest("#secondary-custom-dropdown")) {
+                document.getElementById("secondary-dropdown-panel")?.classList.add("hidden");
+            }
+        });
+
+        function populateBookSelect() {
+            const bookSel = document.getElementById("book-select");
+            bookSel.innerHTML = "";
+            books.forEach((b, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = `${b.num}. ${b.ar}${b.deutero ? " (قانوني ثانٍ)" : ""}`;
+                if (idx === state.bookIndex) opt.selected = true;
+                bookSel.appendChild(opt);
+            });
+        }
+
+        function populateChapterSelect() {
+            const chapSel = document.getElementById("chapter-select");
+            const book = books[state.bookIndex] || books[0];
+            if (state.chapterIndex >= book.chapters.length) state.chapterIndex = 0;
+
+            chapSel.innerHTML = "";
+            book.chapters.forEach((c, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = `إصحاح ${c.chapter}`;
+                if (idx === state.chapterIndex) opt.selected = true;
+                chapSel.appendChild(opt);
+            });
+        }
+
+        function populateVerseSelect() {
+            const verseSel = document.getElementById("verse-select");
+            verseSel.innerHTML = '<option value="">الآية</option>';
+            currentChapterVerses.forEach((v, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = `آية ${v.verse}`;
+                if (idx === currentSelectedVerseIndex) opt.selected = true;
+                verseSel.appendChild(opt);
+            });
+        }
+
+        function syncAllNavigationSelects() {
+            populateBookSelect();
+            populateChapterSelect();
+            populateVerseSelect();
+        }
+
+        async function loadJesuitJsonData() {
+            if (jesuitDataCache) return jesuitDataCache;
+            const data = await fetchJsonSafe(JESUIT_LOCAL_JSON, 10000);
+            jesuitDataCache = data;
+            return data;
+        }
+
+        function extractVersesFromJesuitData(data, bookObj, chapterNum) {
+            const candidates = [];
+            if (Array.isArray(data)) {
+                data.forEach(item => {
+                    const bNum = parseInt(item.book ?? item.book_number ?? item.num ?? item.id, 10);
+                    const bSlug = String(item.slug ?? item.book_slug ?? item.en ?? "").toLowerCase();
+                    if (bNum === bookObj.num || (bSlug && bSlug === bookObj.slug)) {
+                        if (Array.isArray(item.chapters)) {
+                            const chObj = item.chapters.find(c => parseInt(c.chapter ?? c.num ?? c.id, 10) === chapterNum) || item.chapters[chapterNum - 1];
+                            if (Array.isArray(chObj?.verses)) candidates.push(...chObj.verses);
+                            else if (Array.isArray(chObj)) candidates.push(...chObj);
+                        } else if (Array.isArray(item.verses)) {
+                            item.verses.forEach(v => {
+                                if (parseInt(v.chapter ?? v.chapter_number ?? 1, 10) === chapterNum) candidates.push(v);
+                            });
+                        }
+                    }
+                });
+            } else if (data && typeof data === "object") {
+                const bookNode = data[String(bookObj.num)] || data[bookObj.slug] || data[bookObj.ar] || data[bookObj.en];
+                if (Array.isArray(bookNode)) {
+                    const chNode = bookNode[chapterNum - 1] || bookNode.find(c => parseInt(c?.chapter, 10) === chapterNum);
+                    if (Array.isArray(chNode?.verses)) candidates.push(...chNode.verses);
+                    else if (Array.isArray(chNode)) candidates.push(...chNode);
+                } else if (bookNode && typeof bookNode === "object") {
+                    const chNode = bookNode[String(chapterNum)] || bookNode[`chapter_${chapterNum}`];
+                    if (Array.isArray(chNode)) candidates.push(...chNode);
+                    else if (chNode && typeof chNode === "object") {
+                        Object.keys(chNode).forEach(k => candidates.push({ verse: k, text: chNode[k] }));
+                    }
+                }
+            }
+
+            return candidates
+                .map((v, idx) => {
+                    if (typeof v === "string") return { verse: idx + 1, text: cleanVerseHtml(v) };
+                    return {
+                        verse: parseInt(v.verse ?? v.verse_number ?? v.num ?? (idx + 1), 10) || (idx + 1),
+                        text: cleanVerseHtml(v.text ?? v.content ?? v.body ?? "")
+                    };
+                })
+                .filter(v => v.text.length > 0);
+        }
+
+        function resolveGetBibleSlug(code) {
+            const c = String(code || "").toUpperCase();
+            if (c === "SVD" || c === "NAV" || c === "ARVANDYKE") return "arabicsv";
+            if (c === "TR" || c === "SBLGNT" || c === "WHNU") return "textusreceptus";
+            if (c === "LXX") return "lxx";
+            return c.toLowerCase();
+        }
+
+        function normalizeGetBibleChapter(raw) {
+            const list = Array.isArray(raw?.verses) ? raw.verses : [];
+            return list
+                .map((v, idx) => ({
+                    verse: parseInt(v.verse ?? v.verse_nr ?? (idx + 1), 10) || (idx + 1),
+                    text: cleanVerseHtml(v.text ?? "")
+                }))
+                .filter(v => v.text.length > 0);
+        }
+
+        async function fetchChapterDualSource(translationCode, bookObj, chapterNumber, forceRefresh = false) {
+            const cacheKey = `ch_${translationCode}_${bookObj.num}_${chapterNumber}`;
+            if (!forceRefresh) {
+                const cached = readCache(cacheKey);
+                if (cached && Array.isArray(cached.verses) && cached.verses.length > 0) {
+                    return { verses: cached.verses, source: cached.source || "Cache" };
+                }
+            }
+
+            if (translationCode === "JESUIT_1881") {
+                const data = await loadJesuitJsonData();
+                const verses = extractVersesFromJesuitData(data, bookObj, chapterNumber);
+                if (verses.length === 0) throw new Error("Empty Jesuit chapter");
+                writeCache(cacheKey, { ts: Date.now(), verses, source: "jesuit_perfect.json" });
+                return { verses, source: "jesuit_perfect.json" };
+            }
+
+            const bollsUrl = `${BOLLS_BASE}/get-text/${encodeURIComponent(translationCode)}/${bookObj.num}/${chapterNumber}/`;
+            try {
+                const rawBolls = await fetchJsonSafe(bollsUrl, 6500);
+                if (Array.isArray(rawBolls) && rawBolls.length > 0) {
+                    const verses = rawBolls
+                        .map((item, idx) => ({
+                            verse: parseInt(item.verse, 10) || (idx + 1),
+                            text: cleanVerseHtml(item.text)
+                        }))
+                        .filter(v => v.text.length > 0);
+                    if (verses.length > 0) {
+                        writeCache(cacheKey, { ts: Date.now(), verses, source: "Bolls.life" });
+                        return { verses, source: "Bolls.life" };
+                    }
+                }
+            } catch (_) {}
+
+            const gbSlug = resolveGetBibleSlug(translationCode);
+            const gbUrl = `${GETBIBLE_V2_BASE}/${encodeURIComponent(gbSlug)}/${bookObj.num}/${chapterNumber}.json`;
+            const rawGb = await fetchJsonSafe(gbUrl, 7500);
+            const verses = normalizeGetBibleChapter(rawGb);
+            if (verses.length === 0) throw new Error("Empty verses");
+
+            writeCache(cacheKey, { ts: Date.now(), verses, source: "GetBible" });
+            return { verses, source: "GetBible" };
+        }
+
+        function renderVersesList(book, chapterObj, verses) {
+            const container = document.getElementById("verses-container");
+            container.innerHTML = "";
+
+            verses.forEach((v, idx) => {
+                const key = `${book.num}:${chapterObj.chapter}:${v.verse}`;
+                const hl = state.highlights[key];
+                const isBm = state.bookmarks.some(b => b.key === key);
+
+                const el = document.createElement("div");
+                el.dataset.verseIdx = idx;
+                el.className = `verse-item ${hl ? "hl-" + hl : ""} ${currentSelectedVerseIndex === idx ? "selected" : ""}`;
+                el.onclick = (e) => {
+                    e.stopPropagation();
+                    selectVerse(idx);
+                };
+
+                const txt = state.showTashkeel ? v.text : stripTashkeel(v.text);
+                el.innerHTML = `<span class="verse-num">${v.verse}</span><span>${txt}</span>${isBm ? ' <span style="color:var(--accent-gold)">★</span>' : ""}`;
+                container.appendChild(el);
+            });
+        }
+
+        async function loadChapter(forceRefresh = false) {
+            const seq = ++renderSeq;
+            syncIndicesFromCurrentBookChapter();
+            let book = books[state.bookIndex] || books[0];
+
+            if (book.num < 40 && isNtOnlyTranslation(activeTranslation)) {
+                const matthew = books.find(b => b.num === 40);
+                if (matthew) {
+                    currentBook = matthew.num;
+                    currentChapter = 1;
+                    syncIndicesFromCurrentBookChapter();
+                    book = books[state.bookIndex];
+                    showToast("هذه الترجمة خاصة بالعهد الجديد فقط، تم الانتقال إلى إنجيل متى");
+                }
+            }
+
+            const chap = book.chapters[state.chapterIndex] || book.chapters[0];
+            currentBook = book.num;
+            currentChapter = chap.chapter;
+
+            const meta = getTranslationMeta(activeTranslation);
+            updateCustomDropdownTriggers();
+            syncAllNavigationSelects();
+            applyDirection("verses-container", activeTranslation);
+
+            document.getElementById("testament-badge").textContent = book.t === "NT" ? "العهد الجديد" : (book.deutero ? "العهد القديم • قانوني ثانٍ" : "العهد القديم");
+            document.getElementById("chapter-heading").textContent = book.fullTitle || book.ar;
+            document.getElementById("chapter-subheading").textContent = `الإصحاح ${chap.chapter} • ${meta.label}`;
+            document.getElementById("chapter-progress-label").textContent = `إصحاح ${chap.chapter} من ${book.chapters.length}`;
+            document.getElementById("primary-ver-label").textContent = meta.label;
+            document.getElementById("reflections-context-label").textContent = `${book.fullTitle || book.ar} — الإصحاح ${chap.chapter}`;
+
+            const strip = document.getElementById("quick-chapter-strip");
+            strip.innerHTML = "";
+            book.chapters.forEach((c, cIdx) => {
+                const btn = document.createElement("button");
+                const active = cIdx === state.chapterIndex;
+                btn.className = `px-2.5 py-1 rounded-full text-xs font-bold border shrink-0 transition ${active ? "text-white" : "hover:bg-black/5"}`;
+                if (active) {
+                    btn.style.backgroundColor = "var(--accent)";
+                    btn.style.borderColor = "var(--accent)";
+                } else {
+                    btn.style.borderColor = "var(--border-color)";
+                    btn.style.color = "var(--text-secondary)";
+                }
+                btn.textContent = c.chapter;
+                btn.onclick = () => {
+                    clearVerseSelection();
+                    currentBook = book.num;
+                    currentChapter = c.chapter;
+                    syncIndicesFromCurrentBookChapter();
+                    populateChapterSelect();
+                    loadChapter();
+                };
+                strip.appendChild(btn);
+            });
+
+            document.getElementById("prev-chapter-btn").disabled = (state.bookIndex === 0 && state.chapterIndex === 0);
+            document.getElementById("next-chapter-btn").disabled = (state.bookIndex === books.length - 1 && state.chapterIndex === book.chapters.length - 1);
+
+            localStorage.setItem("agape_v10_pos", JSON.stringify({ bookNum: currentBook, chapterNum: currentChapter }));
+
+            const loadingEl = document.getElementById("primary-loading");
+            const errorEl = document.getElementById("primary-error");
+            const container = document.getElementById("verses-container");
+            errorEl.classList.add("hidden");
+            container.innerHTML = "";
+
+            const hasCache = !forceRefresh && Boolean(readCache(`ch_${activeTranslation}_${book.num}_${chap.chapter}`));
+            if (!hasCache) loadingEl.classList.remove("hidden");
+
+            try {
+                const { verses, source } = await fetchChapterDualSource(activeTranslation, book, chap.chapter, forceRefresh);
+                if (seq !== renderSeq) return;
+                loadingEl.classList.add("hidden");
+                currentChapterVerses = verses;
+                chap.verses = verses;
+                populateVerseSelect();
+                renderVersesList(book, chap, verses);
+                document.getElementById("connection-status-pill").textContent = `${activeTranslation} • ${source}`;
+            } catch (_) {
+                if (seq !== renderSeq) return;
+                loadingEl.classList.add("hidden");
+                currentChapterVerses = [];
+                populateVerseSelect();
+                document.getElementById("primary-error-msg").textContent = "تعذّر جلب نص الإصحاح الآن. تحقق من الاتصال بالإنترنت أو وجود الملف المطلوب.";
+                errorEl.classList.remove("hidden");
+                document.getElementById("connection-status-pill").textContent = "غير متصل";
+            }
+
+            if (isCompareMode) {
+                renderComparisonColumn(book, chap, seq, forceRefresh);
+            }
+        }
+
+        async function renderComparisonColumn(book, chap, seq, forceRefresh = false) {
+            const compContainer = document.getElementById("compare-verses-container");
+            const secLoading = document.getElementById("secondary-loading");
+            const secError = document.getElementById("secondary-error");
+            compContainer.innerHTML = "";
+            secError.classList.add("hidden");
+            updateCustomDropdownTriggers();
+            applyDirection("compare-verses-container", activeSecondaryTranslation);
+
+            let targetBook = book;
+            let targetChapNum = chap.chapter;
+            if (targetBook.num < 40 && isNtOnlyTranslation(activeSecondaryTranslation)) {
+                const matthew = books.find(b => b.num === 40);
+                if (matthew) { targetBook = matthew; targetChapNum = 1; }
+            }
+
+            const hasCache = !forceRefresh && Boolean(readCache(`ch_${activeSecondaryTranslation}_${targetBook.num}_${targetChapNum}`));
+            if (!hasCache) secLoading.classList.remove("hidden");
+
+            try {
+                const { verses } = await fetchChapterDualSource(activeSecondaryTranslation, targetBook, targetChapNum, forceRefresh);
+                if (seq !== renderSeq || !isCompareMode) return;
+                secLoading.classList.add("hidden");
+                verses.forEach((v, idx) => {
+                    const div = document.createElement("div");
+                    div.dataset.verseIdx = idx;
+                    div.className = `verse-item opacity-95 ${currentSelectedVerseIndex === idx ? "selected" : ""}`;
+                    div.onclick = (e) => {
+                        e.stopPropagation();
+                        if (idx < currentChapterVerses.length) selectVerse(idx);
+                    };
+                    const txt = state.showTashkeel ? v.text : stripTashkeel(v.text);
+                    div.innerHTML = `<span class="verse-num">${v.verse}</span><span>${txt}</span>`;
+                    compContainer.appendChild(div);
+                });
+            } catch (_) {
+                if (seq !== renderSeq || !isCompareMode) return;
+                secLoading.classList.add("hidden");
+                secError.classList.remove("hidden");
+            }
+        }
+
+        async function onPrimaryTranslationChange(code) {
+            const prevBookNum = currentBook;
+            const prevChapNum = currentChapter;
+            activeTranslation = code;
+            localStorage.setItem("agape_v10_ver", code);
+
+            const includeDeutero = (code === "JESUIT_1881");
+            books = buildBooksList(includeDeutero);
+            const stillExists = books.some(b => b.num === prevBookNum);
+            currentBook = stillExists ? prevBookNum : 1;
+            currentChapter = stillExists ? prevChapNum : 1;
+            syncIndicesFromCurrentBookChapter();
+
+            clearVerseSelection();
+            await loadChapter();
+            showToast(`الترجمة: ${getTranslationMeta(code).label}`);
+        }
+
+        function onSecondaryTranslationChange(code) {
+            activeSecondaryTranslation = code;
+            localStorage.setItem("agape_v10_sec_ver", code);
+            if (isCompareMode) {
+                const book = books[state.bookIndex];
+                const chap = book.chapters[state.chapterIndex];
+                renderComparisonColumn(book, chap, renderSeq);
+            }
+            showToast(`المقارنة: ${getTranslationMeta(code).label}`);
+        }
+
+        function onBookSelectChange(bIdx) {
+            const idx = parseInt(bIdx, 10) || 0;
+            const b = books[idx] || books[0];
+            currentBook = b.num;
+            currentChapter = 1;
+            syncIndicesFromCurrentBookChapter();
+            clearVerseSelection();
+            populateChapterSelect();
+            loadChapter();
+        }
+
+        function onChapterSelectChange(cIdx) {
+            const idx = parseInt(cIdx, 10) || 0;
+            currentChapter = idx + 1;
+            syncIndicesFromCurrentBookChapter();
+            clearVerseSelection();
+            loadChapter();
+        }
+
+        function onVerseSelectChange(vIdx) {
+            if (vIdx === "") return;
+            selectVerse(parseInt(vIdx, 10), true);
+        }
+
+        function navigateChapter(dir) {
+            clearVerseSelection();
+            const book = books[state.bookIndex];
+            if (dir === 1) {
+                if (state.chapterIndex < book.chapters.length - 1) state.chapterIndex++;
+                else if (state.bookIndex < books.length - 1) { state.bookIndex++; state.chapterIndex = 0; }
+            } else {
+                if (state.chapterIndex > 0) state.chapterIndex--;
+                else if (state.bookIndex > 0) { state.bookIndex--; state.chapterIndex = books[state.bookIndex].chapters.length - 1; }
+            }
+            currentBook = books[state.bookIndex].num;
+            currentChapter = books[state.bookIndex].chapters[state.chapterIndex].chapter;
+            syncAllNavigationSelects();
+            loadChapter();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleCompareMode() {
+            isCompareMode = !isCompareMode;
+            const main = document.getElementById("main-reader-container");
+            const grid = document.getElementById("reading-grid");
+            const secCol = document.getElementById("compare-column");
+            const priHead = document.getElementById("primary-col-header");
+            const btn = document.getElementById("compare-toggle-btn");
+
+            if (isCompareMode) {
+                main.classList.remove("max-w-[750px]");
+                main.classList.add("max-w-7xl");
+                grid.classList.add("md:grid-cols-2");
+                secCol.classList.remove("hidden");
+                priHead.classList.remove("hidden");
+                btn.style.backgroundColor = "var(--accent)";
+                btn.style.color = "#ffffff";
+                const book = books[state.bookIndex];
+                const chap = book.chapters[state.chapterIndex];
+                renderComparisonColumn(book, chap, renderSeq);
+            } else {
+                main.classList.remove("max-w-7xl");
+                main.classList.add("max-w-[750px]");
+                grid.classList.remove("md:grid-cols-2");
+                secCol.classList.add("hidden");
+                priHead.classList.add("hidden");
+                btn.style.backgroundColor = "var(--bg-main)";
+                btn.style.color = "var(--text-primary)";
+            }
+        }
+
+        window.addEventListener("scroll", () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = h > 0 ? Math.min(100, Math.round((window.scrollY / h) * 100)) : 0;
+            document.getElementById("reading-progress-fill").style.width = `${pct}%`;
+
+            if (isCompareMode && !isSyncingScroll) {
+                isSyncingScroll = true;
+                const ratio = h > 0 ? window.scrollY / h : 0;
+                const compEl = document.getElementById("compare-verses-container");
+                if (compEl) {
+                    const maxInner = compEl.scrollHeight - compEl.clientHeight;
+                    if (maxInner > 0) compEl.scrollTop = maxInner * ratio;
+                }
+                requestAnimationFrame(() => { isSyncingScroll = false; });
+            }
+        }, { passive: true });
+
+        function selectVerse(idx, shouldScroll = false) {
+            const book = books[state.bookIndex];
+            const chap = book.chapters[state.chapterIndex];
+            const v = currentChapterVerses[idx];
+            if (!v) return;
+
+            currentSelectedVerseIndex = idx;
+            const vSel = document.getElementById("verse-select");
+            if (vSel) vSel.value = idx;
+
+            const priEls = document.querySelectorAll("#verses-container .verse-item");
+            priEls.forEach((el, i) => el.classList.toggle("selected", i === idx));
+
+            const compEls = document.querySelectorAll("#compare-verses-container .verse-item");
+            compEls.forEach((el, i) => el.classList.toggle("selected", i === idx));
+
+            if (shouldScroll) {
+                if (priEls[idx]) priEls[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+                if (compEls[idx]) compEls[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+
+            document.getElementById("selected-verse-ref").textContent = `${book.ar} ${chap.chapter}: ${v.verse}`;
+            const bar = document.getElementById("verse-action-bar");
+            bar.classList.remove("hidden-bar");
+            bar.classList.add("visible-bar");
+        }
+
+        function clearVerseSelection() {
+            currentSelectedVerseIndex = null;
+            const vSel = document.getElementById("verse-select");
+            if (vSel) vSel.value = "";
+            document.querySelectorAll(".verse-item.selected").forEach(el => el.classList.remove("selected"));
+            const bar = document.getElementById("verse-action-bar");
+            if (bar) {
+                bar.classList.remove("visible-bar");
+                bar.classList.add("hidden-bar");
+            }
+        }
+
+        function setHighlight(color) {
+            if (currentSelectedVerseIndex === null) return;
+            const book = books[state.bookIndex];
+            const chap = book.chapters[state.chapterIndex];
+            const v = currentChapterVerses[currentSelectedVerseIndex];
+            const key = `${book.num}:${chap.chapter}:${v.verse}`;
+            if (color) state.highlights[key] = color;
+            else delete state.highlights[key];
+            localStorage.setItem("agape_highlights", JSON.stringify(state.highlights));
+            renderVersesList(book, chap, currentChapterVerses);
+            selectVerse(currentSelectedVerseIndex, false);
+        }
+
+        function toggleBookmark() {
+            if (currentSelectedVerseIndex === null) return;
+            const book = books[state.bookIndex];
+            const chap = book.chapters[state.chapterIndex];
+            const v = currentChapterVerses[currentSelectedVerseIndex];
+            const key = `${book.num}:${chap.chapter}:${v.verse}`;
+            const idx = state.bookmarks.findIndex(b => b.key === key);
+            if (idx >= 0) {
+                state.bookmarks.splice(idx, 1);
+                showToast("تمت الإزالة من المفضلة");
+            } else {
+                state.bookmarks.unshift({ key, bookNum: book.num, bookName: book.ar, chapter: chap.chapter, verse: v.verse, text: v.text });
+                showToast("تمت الإضافة للمفضلة");
+            }
+            localStorage.setItem("agape_bookmarks", JSON.stringify(state.bookmarks));
+            document.getElementById("bookmarks-badge").classList.toggle("hidden", state.bookmarks.length === 0);
+            renderVersesList(book, chap, currentChapterVerses);
+        }
+
+        function copySelectedVerse() {
+            if (currentSelectedVerseIndex === null) return;
+            const book = books[state.bookIndex];
+            const chap = book.chapters[state.chapterIndex];
+            const v = currentChapterVerses[currentSelectedVerseIndex];
+            const txt = state.showTashkeel ? v.text : stripTashkeel(v.text);
+            const payload = `«${txt}» (${book.ar} ${chap.chapter}: ${v.verse})`;
+            navigator.clipboard?.writeText(payload).then(() => showToast("تم نسخ الآية")).catch(() => showToast("تعذّر النسخ"));
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.remove("opacity-0");
+            t.classList.add("opacity-100");
+            clearTimeout(window._tt);
+            window._tt = setTimeout(() => {
+                t.classList.remove("opacity-100");
+                t.classList.add("opacity-0");
+            }, 2200);
+        }
+
+        // WordPress Dynamic Reflections Integration
+        function normalizeWpBaseUrl(raw) {
+            const trimmed = String(raw || "").trim().replace(/\/+$/, "");
+            if (!trimmed) return "";
+            if (!/^https?:\/\//i.test(trimmed)) return "https://" + trimmed;
+            return trimmed;
+        }
+
+        function openReflectionsModal() {
+            const input = document.getElementById("wp-site-url-input");
+            if (input) input.value = wpSiteUrl;
+            openModal("reflections-modal");
+            fetchReflectionsFromWordPress(false);
+        }
+
+        function saveAndFetchWpReflections() {
+            const input = document.getElementById("wp-site-url-input");
+            wpSiteUrl = normalizeWpBaseUrl(input?.value || "");
+            localStorage.setItem("agape_v10_wp_url", wpSiteUrl);
+            if (!wpSiteUrl) {
+                showToast("أدخل رابط موقع WordPress أولاً");
+                return;
+            }
+            fetchReflectionsFromWordPress(true);
+        }
+
+        function renderReflectionsCards(posts, targetIds) {
+            const book = books[state.bookIndex] || books[0];
+            const chap = book.chapters[state.chapterIndex] || book.chapters[0];
+            const activeVerse = currentSelectedVerseIndex !== null ? currentChapterVerses[currentSelectedVerseIndex] : null;
+
+            const html = posts.map(post => {
+                const title = cleanVerseHtml(post.title?.rendered || post.title || "تأمل");
+                const rawExcerpt = post.excerpt?.rendered || post.content?.rendered || "";
+                const excerpt = cleanVerseHtml(rawExcerpt).slice(0, 260);
+                const link = post.link || "#";
+                const dateStr = post.date ? new Date(post.date).toLocaleDateString("ar-EG") : "";
+
+                return `
+                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-main); border-color: var(--border-color);">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-bold text-sm" style="color: var(--accent);">${title}</h4>
+                            ${dateStr ? `<span class="text-[11px] opacity-60">${dateStr}</span>` : ""}
+                        </div>
+                        <p class="text-xs leading-relaxed opacity-85">${excerpt}${excerpt.length >= 260 ? "..." : ""}</p>
+                        ${link && link !== "#" ? `<a href="${link}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold underline" style="color: var(--accent-gold);">قراءة التأمل كاملاً ↗</a>` : ""}
+                    </div>
+                `;
+            }).join("");
+
+            targetIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = html;
+            });
+
+            const ctxStr = activeVerse
+                ? `${book.ar} ${chap.chapter}: ${activeVerse.verse}`
+                : `${book.ar} — الإصحاح ${chap.chapter}`;
+            const st = document.getElementById("wp-reflections-status");
+            if (st) st.textContent = `تم جلب ${posts.length} تأمل من WordPress (${ctxStr})`;
+        }
+
+        async function fetchReflectionsFromWordPress(showFeedbackToast = false) {
+            const book = books[state.bookIndex] || books[0];
+            const chap = book.chapters[state.chapterIndex] || book.chapters[0];
+            const activeVerse = currentSelectedVerseIndex !== null ? currentChapterVerses[currentSelectedVerseIndex] : null;
+
+            const statusEl = document.getElementById("wp-reflections-status");
+            const inlineList = document.getElementById("inline-reflections-list");
+            const modalList = document.getElementById("modal-reflections-list");
+
+            if (!wpSiteUrl) {
+                const msg = '<p class="text-xs opacity-75">لم يتم ضبط رابط WordPress بعد. اضغط «إعداد المصدر وفتح الكل» لإدخال رابط موقعك وجلب التأملات تلقائياً.</p>';
+                if (inlineList) inlineList.innerHTML = msg;
+                if (modalList) modalList.innerHTML = msg;
+                if (statusEl) statusEl.textContent = "يرجى إدخال رابط موقع WordPress (مثال: https://example.com)";
+                return;
+            }
+
+            if (statusEl) statusEl.textContent = "جارٍ الاتصال بـ WordPress REST API...";
+
+            const searchTerms = activeVerse
+                ? [`${book.ar} ${chap.chapter}:${activeVerse.verse}`, `${book.ar} ${chap.chapter}`, book.ar]
+                : [`${book.ar} ${chap.chapter}`, book.ar, ""];
+
+            try {
+                let posts = [];
+                for (const term of searchTerms) {
+                    const queryPart = term ? `&search=${encodeURIComponent(term)}` : "";
+                    const endpoint = `${wpSiteUrl}/wp-json/wp/v2/posts?per_page=5${queryPart}`;
+                    const res = await fetchJsonSafe(endpoint, 8000);
+                    if (Array.isArray(res) && res.length > 0) {
+                        posts = res;
+                        break;
+                    }
+                }
+
+                if (posts.length === 0) {
+                    const emptyMsg = `<p class="text-xs opacity-70">لا توجد تأملات منشورة مطابقة لـ «${book.ar} ${chap.chapter}» في موقع WordPress حالياً.</p>`;
+                    if (inlineList) inlineList.innerHTML = emptyMsg;
+                    if (modalList) modalList.innerHTML = emptyMsg;
+                    if (statusEl) statusEl.textContent = "تم الاتصال بنجاح — لا توجد مقالات مطابقة لهذا المقطع.";
+                    if (showFeedbackToast) showToast("لا توجد تأملات مطابقة حالياً");
+                    return;
+                }
+
+                renderReflectionsCards(posts, ["inline-reflections-list", "modal-reflections-list"]);
+                if (showFeedbackToast) showToast("تم تحديث التأملات من WordPress");
+            } catch (_) {
+                const errMsg = `<p class="text-xs text-rose-500 font-semibold">تعذّر جلب التأملات من WordPress (تحقق من صحة الرابط أو إعدادات CORS في الخادم).</p>`;
+                if (inlineList) inlineList.innerHTML = errMsg;
+                if (modalList) modalList.innerHTML = errMsg;
+                if (statusEl) statusEl.textContent = "تعذّر الاتصال بواجهة WordPress REST API.";
+                if (showFeedbackToast) showToast("تعذّر جلب التأملات من WordPress");
+            }
+        }
+
+        // Offline Standalone HTML Reader Download
+        function downloadOfflineReader() {
+            try {
+                const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "east-agape-v10-reader.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast("تم تحميل نسخة القارئ (HTML)");
+            } catch (_) {
+                showToast("تعذّر إنشاء ملف القارئ");
+            }
+        }
+
+        // Index Modal Navigation
+        function openModal(id) {
+            document.getElementById(id).classList.remove("hidden");
+            if (id === "index-modal") {
+                indexSelectedTestament = books[state.bookIndex]?.t || "OT";
+                indexSelectedBookIdx = state.bookIndex;
+                renderIndexModal();
+            } else if (id === "bookmarks-modal") {
+                renderBookmarksModal();
+            } else if (id === "search-modal") {
+                setTimeout(() => document.getElementById("search-input").focus(), 60);
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+
+        document.querySelectorAll(".modal-overlay").forEach(ov => {
+            ov.addEventListener("click", (e) => { if (e.target === ov) ov.classList.add("hidden"); });
+        });
+
+        function switchTestamentTab(t) {
+            indexSelectedTestament = t;
+            const first = books.findIndex(b => b.t === t);
+            if (first >= 0) indexSelectedBookIdx = first;
+            renderIndexModal();
+        }
+
+        function renderIndexModal() {
+            const tabOT = document.getElementById("tab-ot");
+            const tabNT = document.getElementById("tab-nt");
+            if (indexSelectedTestament === "OT") {
+                tabOT.style.borderColor = "var(--accent)"; tabOT.style.color = "var(--accent)"; tabOT.classList.remove("opacity-60");
+                tabNT.style.borderColor = "transparent"; tabNT.style.color = "inherit"; tabNT.classList.add("opacity-60");
+            } else {
+                tabNT.style.borderColor = "var(--accent)"; tabNT.style.color = "var(--accent)"; tabNT.classList.remove("opacity-60");
+                tabOT.style.borderColor = "transparent"; tabOT.style.color = "inherit"; tabOT.classList.add("opacity-60");
+            }
+
+            const booksList = document.getElementById("books-list");
+            booksList.innerHTML = "";
+            books.forEach((b, idx) => {
+                if (b.t !== indexSelectedTestament) return;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const active = idx === indexSelectedBookIdx;
+                btn.className = `w-full text-right px-3.5 py-2 rounded-xl text-sm font-bold flex justify-between ${active ? "text-white" : "hover:bg-black/5"}`;
+                if (active) btn.style.backgroundColor = "var(--accent)";
+                btn.innerHTML = `<span>${b.ar}${b.deutero ? " <small class='opacity-75'>(قانوني ثانٍ)</small>" : ""}</span><span class="text-xs opacity-75">${b.chaptersCount}</span>`;
+                btn.addEventListener("click", () => {
+                    indexSelectedBookIdx = idx;
+                    renderIndexModal();
+                });
+                booksList.appendChild(btn);
+            });
+
+            const b = books[indexSelectedBookIdx] || books[0];
+            const grid = document.getElementById("chapters-grid");
+            grid.innerHTML = "";
+            document.getElementById("chapters-list-title").textContent = `إصحاحات ${b.fullTitle || b.ar}`;
+
+            b.chapters.forEach((c, cIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const isCurrent = (b.num === currentBook && c.chapter === currentChapter);
+                btn.className = `py-2 rounded-xl border text-xs font-bold hover:scale-105 transition ${isCurrent ? "text-white" : ""}`;
+                btn.style.borderColor = isCurrent ? "var(--accent)" : "var(--border-color)";
+                if (isCurrent) btn.style.backgroundColor = "var(--accent)";
+                btn.textContent = c.chapter;
+
+                btn.addEventListener("click", () => {
+                    currentBook = b.num;
+                    currentChapter = c.chapter;
+                    state.bookIndex = indexSelectedBookIdx;
+                    state.chapterIndex = cIdx;
+                    clearVerseSelection();
+                    syncAllNavigationSelects();
+                    closeModal("index-modal");
+                    loadChapter();
+                });
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function performLocalSearch(query) {
+            const resDiv = document.getElementById("search-results");
+            const statsDiv = document.getElementById("search-stats");
+            const q = stripTashkeel(String(query || "").trim()).toLowerCase();
+            resDiv.innerHTML = "";
+
+            if (q.length < 2) {
+                statsDiv.textContent = "اكتب حرفين على الأقل للبحث في الإصحاح الحالي...";
+                return;
+            }
+
+            const book = books[state.bookIndex];
+            const chap = book.chapters[state.chapterIndex];
+            const matches = [];
+
+            currentChapterVerses.forEach((v, idx) => {
+                if (stripTashkeel(v.text).toLowerCase().includes(q)) {
+                    matches.push({ v, idx });
+                }
+            });
+
+            if (matches.length === 0) {
+                statsDiv.textContent = `لا توجد نتائج في ${book.ar} ${chap.chapter}.`;
+                return;
+            }
+
+            statsDiv.textContent = `النتائج في ${book.ar} ${chap.chapter} (${matches.length}):`;
+            matches.forEach(({ v, idx }) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-right p-3 rounded-xl border hover:shadow-sm transition";
+                btn.style.borderColor = "var(--border-color)";
+                const txt = state.showTashkeel ? v.text : stripTashkeel(v.text);
+                btn.innerHTML = `<div class="text-xs font-bold mb-1" style="color:var(--accent-gold)">${book.ar} ${chap.chapter}: ${v.verse}</div><div class="text-sm font-amiri">${txt}</div>`;
+                btn.onclick = () => {
+                    closeModal("search-modal");
+                    selectVerse(idx, true);
+                };
+                resDiv.appendChild(btn);
+            });
+        }
+
+        function renderBookmarksModal() {
+            const container = document.getElementById("saved-list-container");
+            container.innerHTML = "";
+            if (state.bookmarks.length === 0) {
+                container.innerHTML = '<p class="text-center text-sm opacity-60 py-8">لا توجد آيات محفوظة في المفضلة.</p>';
+                return;
+            }
+            state.bookmarks.forEach(bm => {
+                const div = document.createElement("div");
+                div.className = "p-3.5 rounded-xl border cursor-pointer";
+                div.style.borderColor = "var(--border-color)";
+                div.innerHTML = `<div class="text-xs font-bold mb-1" style="color:var(--accent-gold)">${bm.bookName} ${bm.chapter}: ${bm.verse}</div><p class="font-amiri">${bm.text}</p>`;
+                div.onclick = async () => {
+                    const bIdx = books.findIndex(b => b.num === bm.bookNum);
+                    if (bIdx >= 0) {
+                        currentBook = books[bIdx].num;
+                        currentChapter = Math.max(1, bm.chapter);
+                        syncIndicesFromCurrentBookChapter();
+                        closeModal("bookmarks-modal");
+                        syncAllNavigationSelects();
+                        await loadChapter();
+                        const vIdx = currentChapterVerses.findIndex(v => v.verse === bm.verse);
+                        if (vIdx >= 0) selectVerse(vIdx, true);
+                    }
+                };
+                container.appendChild(div);
+            });
+        }
+
+        function setTheme(t) {
+            state.theme = t;
+            document.body.setAttribute("data-theme", t);
+            localStorage.setItem("agape_theme", t);
+            ["light", "sepia", "dark"].forEach(mode => {
+                const btn = document.getElementById(`theme-btn-${mode}`);
+                if (!btn) return;
+                const active = mode === t;
+                btn.style.backgroundColor = active ? "var(--accent)" : "transparent";
+                btn.style.color = active ? "#ffffff" : "inherit";
+            });
+        }
+
+        function setFontFamily(f) {
+            state.fontFamily = f;
+            const fontMap = {
+                amiri: "font-reading-amiri",
+                scheherazade: "font-reading-scheherazade",
+                gentium: "font-reading-gentium",
+                merriweather: "font-reading-merriweather",
+                inter: "font-reading-inter"
+            };
+            const cls = fontMap[f] || "font-reading-amiri";
+            ["verses-container", "compare-verses-container"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                Object.values(fontMap).forEach(c => el.classList.remove(c));
+                el.classList.add(cls);
+            });
+            localStorage.setItem("agape_font", f);
+        }
+
+        function setFontSize(sz) {
+            const clamped = Math.max(16, Math.min(38, parseInt(sz, 10) || 22));
+            state.fontSize = clamped;
+            document.getElementById("verses-container").style.fontSize = `${clamped}px`;
+            document.getElementById("compare-verses-container").style.fontSize = `${clamped}px`;
+            document.getElementById("font-size-value").textContent = `${clamped}px`;
+            document.getElementById("font-size-slider").value = clamped;
+            localStorage.setItem("agape_font_size", clamped);
+        }
+
+        function updateTashkeelLabel() {
+            const lbl = document.getElementById("tashkeel-status-label");
+            if (lbl) lbl.textContent = state.showTashkeel ? "مفعل" : "معطل";
+        }
+
+        function toggleTashkeel() {
+            state.showTashkeel = !state.showTashkeel;
+            localStorage.setItem("agape_tashkeel", state.showTashkeel);
+            updateTashkeelLabel();
+            loadChapter();
+        }
+
+        function openPresentation(idx) {
+            presVerseIndex = idx || 0;
+            document.getElementById("presentation-overlay").classList.remove("hidden");
+            populatePresControls();
+            renderPresSlide();
+        }
+
+        function closePresentation() {
+            document.getElementById("presentation-overlay").classList.add("hidden");
+        }
+
+        function populatePresControls() {
+            const bSel = document.getElementById("pres-book-select");
+            const cSel = document.getElementById("pres-chapter-select");
+            const vSel = document.getElementById("pres-verse-select");
+            const pills = document.getElementById("pres-verse-pills");
+
+            bSel.innerHTML = "";
+            books.forEach((b, i) => {
+                const o = document.createElement("option");
+                o.value = i; o.textContent = b.ar;
+                if (i === state.bookIndex) o.selected = true;
+                bSel.appendChild(o);
+            });
+
+            const book = books[state.bookIndex];
+            cSel.innerHTML = "";
+            book.chapters.forEach((c, i) => {
+                const o = document.createElement("option");
+                o.value = i; o.textContent = `إصحاح ${c.chapter}`;
+                if (i === state.chapterIndex) o.selected = true;
+                cSel.appendChild(o);
+            });
+
+            const list = currentChapterVerses.length ? currentChapterVerses : [{ verse: 1, text: "" }];
+            vSel.innerHTML = "";
+            pills.innerHTML = "";
+            list.forEach((v, i) => {
+                const o = document.createElement("option");
+                o.value = i; o.textContent = `آية ${v.verse}`;
+                if (i === presVerseIndex) o.selected = true;
+                vSel.appendChild(o);
+
+                const p = document.createElement("button");
+                p.className = `pres-verse-pill ${i === presVerseIndex ? "active" : ""}`;
+                p.textContent = v.verse;
+                p.onclick = () => { presVerseIndex = i; renderPresSlide(); };
+                pills.appendChild(p);
+            });
+        }
+
+        async function onPresBookChange(i) {
+            const b = books[parseInt(i, 10)] || books[0];
+            currentBook = b.num; currentChapter = 1; presVerseIndex = 0;
+            syncIndicesFromCurrentBookChapter();
+            syncAllNavigationSelects();
+            await loadChapter();
+            populatePresControls();
+            renderPresSlide();
+        }
+
+        async function onPresChapterChange(i) {
+            currentChapter = (parseInt(i, 10) || 0) + 1; presVerseIndex = 0;
+            syncIndicesFromCurrentBookChapter();
+            syncAllNavigationSelects();
+            await loadChapter();
+            populatePresControls();
+            renderPresSlide();
+        }
+
+        function onPresVerseChange(i) {
+            presVerseIndex = parseInt(i, 10);
+            renderPresSlide();
+        }
+
+        function stepPresentation(d) {
+            const max = (currentChapterVerses.length || 1) - 1;
+            const n = presVerseIndex + d;
+            if (n >= 0 && n <= max) { presVerseIndex = n; renderPresSlide(); }
+        }
+
+        function changePresFontSize(delta) {
+            presFontSize = Math.max(24, Math.min(82, presFontSize + delta));
+            document.getElementById("pres-text").style.fontSize = `${presFontSize}px`;
+        }
+
+        function renderPresSlide() {
+            const book = books[state.bookIndex];
+            const chap = book.chapters[state.chapterIndex];
+            const list = currentChapterVerses.length ? currentChapterVerses : [{ verse: 1, text: "" }];
+            const v = list[presVerseIndex] || list[0];
+            const dir = getTranslationMeta(activeTranslation).dir === "rtl" ? "rtl" : "ltr";
+
+            document.getElementById("pres-verse-select").value = presVerseIndex;
+            document.querySelectorAll("#pres-verse-pills .pres-verse-pill").forEach((p, i) => p.classList.toggle("active", i === presVerseIndex));
+            document.getElementById("pres-ref").textContent = `${book.fullTitle || book.ar} — الإصحاح ${chap.chapter}: ${v.verse}`;
+            const presTextEl = document.getElementById("pres-text");
+            presTextEl.setAttribute("dir", dir);
+            presTextEl.textContent = state.showTashkeel ? v.text : stripTashkeel(v.text);
+            presTextEl.style.fontSize = `${presFontSize}px`;
+            document.getElementById("pres-counter").textContent = `${presVerseIndex + 1} / ${list.length}`;
+            document.getElementById("pres-prev-btn").disabled = presVerseIndex <= 0;
+            document.getElementById("pres-next-btn").disabled = presVerseIndex >= list.length - 1;
+        }
+
+        document.addEventListener("keydown", (e) => {
+            const presOpen = !document.getElementById("presentation-overlay").classList.contains("hidden");
+            if (e.key === "Escape") {
+                if (presOpen) closePresentation();
+                document.querySelectorAll(".modal-overlay").forEach(m => m.classList.add("hidden"));
+                document.querySelectorAll(".custom-dropdown-panel").forEach(p => p.classList.add("hidden"));
+                clearVerseSelection();
+            } else if (presOpen) {
+                if (e.key === "ArrowLeft") stepPresentation(1);
+                if (e.key === "ArrowRight") stepPresentation(-1);
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", async () => {
+            setTheme(state.theme);
+            setFontFamily(state.fontFamily);
+            setFontSize(state.fontSize);
+            updateTashkeelLabel();
+            document.getElementById("bookmarks-badge").classList.toggle("hidden", state.bookmarks.length === 0);
+
+            try {
+                const rawPos = localStorage.getItem("agape_v10_pos");
+                if (rawPos) {
+                    const pos = JSON.parse(rawPos);
+                    if (pos.bookNum) currentBook = parseInt(pos.bookNum, 10) || 1;
+                    if (pos.chapterNum) currentChapter = parseInt(pos.chapterNum, 10) || 1;
+                }
+            } catch (_) {}
+
+            books = buildBooksList(activeTranslation === "JESUIT_1881");
+            syncIndicesFromCurrentBookChapter();
+            syncAllNavigationSelects();
+            updateCustomDropdownTriggers();
+            renderCustomDropdownList("primary", "");
+            renderCustomDropdownList("secondary", "");
+
+            await loadLiveTranslationsFromBolls();
+            await loadChapter();
+            if (wpSiteUrl) fetchReflectionsFromWordPress(false);
+        });
+    </script>
 </body>
 </html>
